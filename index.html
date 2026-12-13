@@ -1,0 +1,3069 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Lifetime Vegetarian Health & Nutrition OS PRO</title>
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Phosphor Icons CDN -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            pearl: '#F8FAFC',
+            emeraldBio: '#059669',
+            tealBio: '#0D9488',
+            saffronBio: '#D97706',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Bright Futuristic Pearl-Glass ("Aero-Bio") Light-Mode Only */
+    :root {
+      --bg-pearl: #F8FAFC;
+      --surface-white: #FFFFFF;
+      --glass-bg: rgba(255, 255, 255, 0.86);
+      --glass-border: rgba(15, 23, 42, 0.08);
+      --accent-emerald: #059669;
+      --accent-teal: #0D9488;
+      --accent-amber: #D97706;
+    }
+
+    html, body {
+      background-color: var(--bg-pearl);
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.07) 0px, transparent 50%),
+        radial-gradient(at 100% 0%, rgba(13, 148, 136, 0.07) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(217, 119, 6, 0.04) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0F172A;
+      font-family: 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .aero-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.02);
+      border-radius: 1.25rem;
+    }
+
+    .aero-header {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+
+    .aero-nav {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.04);
+    }
+
+    .subtab-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .subtab-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669 0%, #0D9488 100%);
+      color: #FFFFFF;
+      transition: all 0.2s ease;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.22);
+    }
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .input-aero {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      font-size: 0.875rem;
+      color: #0F172A;
+      transition: border-color 0.15s, box-shadow 0.15s;
+      width: 100%;
+    }
+    .input-aero:focus {
+      outline: none;
+      border-color: #059669;
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    /* Smooth drawer & modal transitions */
+    .drawer-backdrop {
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+  </style>
+<style>
+/* Styles for the starter page. They only apply to its own classes. */
+.hello-page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f2ed;
+  color: #1b1817;
+}
+
+.hello-card {
+  max-width: 28rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hello-card h1 {
+  margin-top: 0;
+  color: #c2560c;
+}
+
+.hello-card button {
+  padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 8px;
+  background: #fe9615;
+  color: #1b1817;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+</style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- ==================== STICKY TOP BAR ==================== -->
+  <header class="aero-header sticky top-0 z-40 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <button onclick="openDrawer()" aria-label="Open All Modules Drawer" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">
+          <i class="ph ph-list text-xl"></i>
+        </button>
+        <div class="flex items-center gap-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-sm">
+            <i class="ph-fill ph-leaf text-lg"></i>
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-sm sm:text-base leading-tight text-slate-900">Veg Health OS <span class="text-emerald-600">PRO</span></h1>
+            <p id="headerSubtitle" class="text-[11px] text-slate-500 font-medium">Aero-Bio Lifetime Edition</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Quick Reminder Bell -->
+        <button onclick="scrollToReminders()" class="relative p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-amber-50 hover:text-amber-700 transition" title="Auto-Reminders">
+          <i class="ph ph-bell text-xl"></i>
+          <span id="reminderBellBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center shadow">0</span>
+        </button>
+        <!-- Setup Profile Button -->
+        <button onclick="openProfileModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold hover:bg-emerald-100 transition">
+          <i class="ph ph-user-circle text-base"></i>
+          <span class="hidden sm:inline">Profile</span>
+        </button>
+        <!-- Settings / Backup Button -->
+        <button onclick="openSettingsModal()" class="p-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition" title="Settings & Backup">
+          <i class="ph ph-gear text-xl"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== SLIDE-OUT "ALL MODULES" DRAWER ==================== -->
+  <div id="modulesDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="drawer-backdrop absolute inset-0" onclick="closeDrawer()"></div>
+    <aside class="relative w-80 max-w-[85vw] h-full bg-white shadow-2xl flex flex-col border-r border-slate-200">
+      <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-emerald-50 to-teal-50">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center">
+            <i class="ph-fill ph-squares-four text-lg"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-slate-900 text-sm">All Modules</h2>
+            <p class="text-[11px] text-slate-500">50-Sheet OS Navigation</p>
+          </div>
+        </div>
+        <button onclick="closeDrawer()" class="p-1.5 rounded-lg hover:bg-white text-slate-500">
+          <i class="ph ph-x text-lg"></i>
+        </button>
+      </div>
+      <div id="drawerNavContent" class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+      <div class="p-3 border-t border-slate-100 bg-slate-50 flex gap-2">
+        <button onclick="closeDrawer(); openProfileModal();" class="flex-1 py-2 px-3 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-emerald-50">Edit Profile</button>
+        <button onclick="closeDrawer(); openSettingsModal();" class="flex-1 py-2 px-3 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700">Backup / JSON</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main id="mainContent" class="max-w-6xl mx-auto px-3 sm:px-5 pt-4 pb-8 space-y-5">
+    <!-- Rendered dynamically by JS based on activeHub & activeSubTab -->
+  </main>
+
+  <!-- ==================== FIXED BOTTOM NAVIGATION BAR (5 HUBS) ==================== -->
+  <nav class="aero-nav fixed bottom-0 left-0 right-0 z-40 px-2 py-2">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1">
+      <button onclick="switchHub('dashboard')" data-hub="dashboard" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+        <i class="ph ph-squares-four text-xl mb-0.5"></i>
+        <span class="text-[10px] sm:text-xs font-semibold">Dashboard</span>
+      </button>
+      <button onclick="switchHub('diet')" data-hub="diet" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+        <i class="ph ph-bowl-food text-xl mb-0.5"></i>
+        <span class="text-[10px] sm:text-xs font-semibold">Diet & Meals</span>
+      </button>
+      <button onclick="switchHub('workouts')" data-hub="workouts" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+        <i class="ph ph-barbell text-xl mb-0.5"></i>
+        <span class="text-[10px] sm:text-xs font-semibold">Workouts</span>
+      </button>
+      <button onclick="switchHub('budget')" data-hub="budget" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+        <i class="ph ph-shopping-cart text-xl mb-0.5"></i>
+        <span class="text-[10px] sm:text-xs font-semibold">Budget</span>
+      </button>
+      <button onclick="switchHub('labs')" data-hub="labs" class="nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition">
+        <i class="ph ph-heartbeat text-xl mb-0.5"></i>
+        <span class="text-[10px] sm:text-xs font-semibold">Labs & Habits</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== SETUP PROFILE MODAL ==================== -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="drawer-backdrop absolute inset-0" onclick="closeProfileModal()"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="font-display font-bold text-lg text-slate-900">Setup Your Baseline Profile</h2>
+          <p class="text-xs text-slate-500">Powers live BMI, BMR, TDEE, Macro Targets & Projections</p>
+        </div>
+        <button onclick="closeProfileModal()" class="p-1.5 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <form id="profileForm" onsubmit="saveProfile(event)" class="space-y-4">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+            <input type="text" id="profName" class="input-aero" placeholder="e.g., Aarav" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Gender</label>
+            <select id="profGender" class="input-aero">
+              <option value="male">Male</option>
+              <option value="female">Female</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Age (years)</label>
+            <input type="number" id="profAge" class="input-aero" min="14" max="100" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Height (cm)</label>
+            <input type="number" id="profHeight" class="input-aero" min="120" max="230" step="0.5" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Start Weight (kg)</label>
+            <input type="number" id="profStartWeight" class="input-aero" min="30" max="220" step="0.1" required />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Target Weight (kg)</label>
+            <input type="number" id="profTargetWeight" class="input-aero" min="30" max="200" step="0.1" required />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Activity Level</label>
+            <select id="profActivity" class="input-aero">
+              <option value="1.2">Sedentary (Desk Job)</option>
+              <option value="1.375">Lightly Active (1-3d/wk)</option>
+              <option value="1.55">Moderately Active (3-5d/wk)</option>
+              <option value="1.725">Very Active (6-7d/wk)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Goal Mode</label>
+            <select id="profGoal" class="input-aero">
+              <option value="fat_loss">Fat Loss (-500 kcal)</option>
+              <option value="maintenance">Maintenance (0 kcal)</option>
+              <option value="lean_gain">Lean Gain (+250 kcal)</option>
+            </select>
+          </div>
+        </div>
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeProfileModal()" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl btn-primary text-sm font-semibold">Save Profile</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS & JSON BACKUP MODAL ==================== -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+    <div class="drawer-backdrop absolute inset-0" onclick="closeSettingsModal()"></div>
+    <div class="relative bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-md p-5 sm:p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display font-bold text-lg text-slate-900">Settings & Data Backup</h2>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-xl bg-slate-100 text-slate-600"><i class="ph ph-x text-lg"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100">
+          <p class="text-xs font-semibold text-emerald-900 mb-1">Export Full OS Backup (JSON)</p>
+          <p class="text-[11px] text-emerald-700 mb-2.5">Download all logs, profile, pantry, gym weights, and supplements.</p>
+          <button onclick="exportJSON()" class="w-full py-2 rounded-xl btn-primary text-xs font-semibold flex items-center justify-center gap-1.5">
+            <i class="ph ph-download-simple text-base"></i> Download JSON Backup
+          </button>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-800 mb-1">Import Backup (JSON)</p>
+          <p class="text-[11px] text-slate-500 mb-2.5">Restore your previously exported Health OS data.</p>
+          <input type="file" id="importJsonFile" accept=".json" onchange="importJSON(event)" class="text-xs w-full text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-100 file:text-emerald-800 hover:file:bg-emerald-200" />
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-100">
+          <p class="text-xs font-semibold text-rose-900 mb-1">Reset All Data</p>
+          <p class="text-[11px] text-rose-700 mb-2">Clears all local logs and resets to a clean slate.</p>
+          <div id="resetConfirmArea">
+            <button onclick="showResetConfirm()" class="w-full py-2 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-100">Reset Workspace</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toastContainer" class="fixed top-20 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    /*************************************************************************
+     * 1. STATIC KNOWLEDGE DATABASES (AUTHENTIC INDIAN & GUJARATI VEG OS)
+     *************************************************************************/
+
+    const MEAL_SLOTS = {
+      earlyMorning: [
+        { id: 'em1', name: 'Warm Jeera-Ajwain Water + 5 Soaked Almonds', kcal: 45, protein: 2, fiber: 1.5, cost: 8 },
+        { id: 'em2', name: 'Methi Seeds Water + 2 Soaked Walnuts', kcal: 65, protein: 2, fiber: 2, cost: 10 },
+        { id: 'em3', name: 'Amla-Ginger Shot + Warm Lemon Water', kcal: 25, protein: 0.5, fiber: 1, cost: 6 },
+        { id: 'em4', name: 'Cinnamon-Tulsi Herbal Tea + 4 Almonds', kcal: 38, protein: 1.5, fiber: 1, cost: 7 },
+        { id: 'em5', name: 'Chia-Lemon Hydration Cooler (1 tsp Chia)', kcal: 35, protein: 1.5, fiber: 2.5, cost: 6 },
+        { id: 'em6', name: 'Black Coffee (No Sugar) + 1 Date', kcal: 30, protein: 0.5, fiber: 0.8, cost: 6 }
+      ],
+      breakfast: [
+        { id: 'bf1', name: '2 Moong Dal Chilla + 50g Paneer Stuffing + Mint Chutney', kcal: 340, protein: 22, fiber: 7, cost: 28 },
+        { id: 'bf2', name: 'Steamed Dudhi-Oats Muthia (6 pcs) + Curd (100g)', kcal: 310, protein: 14, fiber: 8, cost: 24 },
+        { id: 'bf3', name: '2 Methi Thepla (Low Oil) + 150g Dahi + Sprouts', kcal: 350, protein: 16, fiber: 7, cost: 26 },
+        { id: 'bf4', name: 'High-Protein Besan Puda (2) + Grated Veg + Chaas', kcal: 320, protein: 18, fiber: 6.5, cost: 22 },
+        { id: 'bf5', name: 'Khaman Dhokla (4 pcs) + Sprouted Moong Chaat', kcal: 295, protein: 15, fiber: 6, cost: 25 },
+        { id: 'bf6', name: 'Oats-Soya Granules Upma + Roasted Peanuts', kcal: 360, protein: 24, fiber: 7.5, cost: 24 },
+        { id: 'bf7', name: '3 Ragi-Moong Idli + Drumstick Sambar', kcal: 325, protein: 14, fiber: 7, cost: 25 },
+        { id: 'bf8', name: 'Poha with Extra Peanuts & Boiled Moong (1 bowl)', kcal: 330, protein: 13, fiber: 5.5, cost: 20 }
+      ],
+      midMorning: [
+        { id: 'mm1', name: 'Amul High-Protein Masala Chaas (200ml)', kcal: 105, protein: 15, fiber: 0, cost: 25 },
+        { id: 'mm2', name: '1 Guava / Apple + 20g Roasted Chana', kcal: 140, protein: 6, fiber: 6.5, cost: 14 },
+        { id: 'mm3', name: 'Sattu Masala Cooler (30g Sattu + Lemon)', kcal: 120, protein: 8, fiber: 4, cost: 10 },
+        { id: 'mm4', name: '100g Papaya Bowl + 1 tbsp Flax/Pumpkin Seeds', kcal: 115, protein: 4.5, fiber: 4, cost: 15 },
+        { id: 'mm5', name: 'Coconut Water + 15g Roasted Makhana', kcal: 100, protein: 3, fiber: 2, cost: 25 },
+        { id: 'mm6', name: 'Cucumber-Carrot Sticks + 50g Hung Curd Dip', kcal: 95, protein: 6, fiber: 3, cost: 15 }
+      ],
+      lunch: [
+        { id: 'ln1', name: '2 Phulka + 1 Bowl Tur/Moong Dal + Bhindi/Dudhi + 75g Paneer Bhurji + Salad', kcal: 540, protein: 30, fiber: 11, cost: 45 },
+        { id: 'ln2', name: '1 Bajra Rotlo + Ringan no Olo + Kadhi + Sprouted Moth Salad', kcal: 490, protein: 19, fiber: 12, cost: 35 },
+        { id: 'ln3', name: 'Soya Chunks (45g dry) Veg Pulao + 150g Cucumber Raita', kcal: 510, protein: 32, fiber: 9, cost: 32 },
+        { id: 'ln4', name: '2 Jowar Roti + Rajma/Chole (1 bowl) + Kachumber Salad', kcal: 520, protein: 21, fiber: 13, cost: 34 },
+        { id: 'ln5', name: 'Gujarati Handvo (2 slices) + Sprouted Moong Kadhi + Salad', kcal: 470, protein: 18, fiber: 9, cost: 30 },
+        { id: 'ln6', name: 'Brown Rice (100g cooked) + Sambar + 100g Grilled Tofu/Paneer + Poriyal', kcal: 530, protein: 27, fiber: 9.5, cost: 42 },
+        { id: 'ln7', name: '2 Multigrain Roti + Tindora-Chana Dal + Masala Chaas', kcal: 460, protein: 17, fiber: 10, cost: 28 }
+      ],
+      eveningSnack: [
+        { id: 'es1', name: '40g Roasted Chana + Green Tea / Black Coffee', kcal: 150, protein: 8.5, fiber: 5, cost: 10 },
+        { id: 'es2', name: 'Sprouted Moong-Tomato-Onion Chaat (1 bowl)', kcal: 145, protein: 10, fiber: 6, cost: 14 },
+        { id: 'es3', name: '1 Scoop Whey / Plant Protein in Water', kcal: 120, protein: 24, fiber: 1, cost: 65 },
+        { id: 'es4', name: 'Paneer-Cocoa Mini Shake (60g Paneer + Cocoa)', kcal: 180, protein: 12, fiber: 2, cost: 26 },
+        { id: 'es5', name: 'Roasted Makhana (25g) + Spiced Buttermilk', kcal: 130, protein: 5, fiber: 2.5, cost: 20 },
+        { id: 'es6', name: 'Boiled Corn + Peanuts Masala Chaat', kcal: 165, protein: 7, fiber: 4, cost: 15 }
+      ],
+      dinner: [
+        { id: 'dn1', name: 'Dudhi-Moong Dal Khichdi (1 bowl) + 150g Curd + Kachumber', kcal: 390, protein: 18, fiber: 8, cost: 26 },
+        { id: 'dn2', name: '100g Grilled Paneer/Tofu Tikka + Stir-Fried Broccoli/Beans + Soup', kcal: 380, protein: 26, fiber: 7, cost: 45 },
+        { id: 'dn3', name: '2 Moong Dal Cheela + Palak-Tomato Soup', kcal: 340, protein: 19, fiber: 8.5, cost: 24 },
+        { id: 'dn4', name: 'Soya-Veg Clear Soup + 1 Bajra Rotlo + Lauki Sabzi', kcal: 375, protein: 23, fiber: 9, cost: 28 },
+        { id: 'dn5', name: 'Jain Dal Dhokli (Light, No Sugar) + Cucumber Salad', kcal: 385, protein: 16, fiber: 7.5, cost: 25 },
+        { id: 'dn6', name: 'Quinoa/Daliya Khichdi + Roasted Chana Dal Chutney', kcal: 360, protein: 15, fiber: 9, cost: 28 },
+        { id: 'dn7', name: '2 Besan-Oats Roti + Palak Paneer (Low Oil)', kcal: 410, protein: 24, fiber: 8, cost: 40 }
+      ]
+    };
+
+    const FULL_DAY_PRESETS = [
+      { id: 'p1', name: 'Gujarati High-Protein Day', slots: { earlyMorning: 'em1', breakfast: 'bf1', midMorning: 'mm1', lunch: 'ln1', eveningSnack: 'es2', dinner: 'dn1' } },
+      { id: 'p2', name: 'Kathiyawadi Light Fat-Loss', slots: { earlyMorning: 'em2', breakfast: 'bf2', midMorning: 'mm2', lunch: 'ln2', eveningSnack: 'es1', dinner: 'dn4' } },
+      { id: 'p3', name: 'North Indian Fat-Loss', slots: { earlyMorning: 'em3', breakfast: 'bf4', midMorning: 'mm3', lunch: 'ln4', eveningSnack: 'es2', dinner: 'dn2' } },
+      { id: 'p4', name: 'South Indian High-Protein', slots: { earlyMorning: 'em4', breakfast: 'bf7', midMorning: 'mm1', lunch: 'ln6', eveningSnack: 'es1', dinner: 'dn3' } },
+      { id: 'p5', name: 'Jain Sattvik Veg Day', slots: { earlyMorning: 'em1', breakfast: 'bf5', midMorning: 'mm4', lunch: 'ln7', eveningSnack: 'es5', dinner: 'dn5' } },
+      { id: 'p6', name: 'Budget ₹100/Day High-Protein', slots: { earlyMorning: 'em3', breakfast: 'bf6', midMorning: 'mm3', lunch: 'ln3', eveningSnack: 'es1', dinner: 'dn3' } },
+      { id: 'p7', name: 'Lean Muscle Veg Day', slots: { earlyMorning: 'em2', breakfast: 'bf1', midMorning: 'mm1', lunch: 'ln3', eveningSnack: 'es3', dinner: 'dn2' } },
+      { id: 'p8', name: 'Gut Reset High-Fiber Day', slots: { earlyMorning: 'em5', breakfast: 'bf2', midMorning: 'mm2', lunch: 'ln5', eveningSnack: 'es2', dinner: 'dn6' } },
+      { id: 'p9', name: 'Hostel / Bachelor Express', slots: { earlyMorning: 'em6', breakfast: 'bf8', midMorning: 'mm3', lunch: 'ln3', eveningSnack: 'es1', dinner: 'dn1' } },
+      { id: 'p10', name: 'Festive Recovery Light', slots: { earlyMorning: 'em3', breakfast: 'bf5', midMorning: 'mm6', lunch: 'ln7', eveningSnack: 'es5', dinner: 'dn3' } },
+      { id: 'p11', name: 'Winter Bajra & Dal Day', slots: { earlyMorning: 'em2', breakfast: 'bf3', midMorning: 'mm2', lunch: 'ln2', eveningSnack: 'es6', dinner: 'dn4' } },
+      { id: 'p12', name: 'Desk Worker Low-GI Day', slots: { earlyMorning: 'em5', breakfast: 'bf4', midMorning: 'mm1', lunch: 'ln1', eveningSnack: 'es4', dinner: 'dn7' } }
+    ];
+
+    const GUJARATI_14_DAY = [
+      { day: 1, bf: 'Steamed Dudhi-Oats Muthia + Curd', lunch: '2 Phulka + Moong Dal + Bhindi + Chaas', dinner: 'Dudhi-Moong Khichdi + Kadhi', kcal: 1480, pro: 64, tip: 'Steam muthia instead of frying; saves 180 kcal.' },
+      { day: 2, bf: 'Khaman Dhokla (4) + Sprouts Chaat', lunch: '1 Bajra Rotlo + Ringan no Olo + Salad', dinner: 'Moong Dal Cheela (2) + Tomato Soup', kcal: 1450, pro: 66, tip: 'Skip sweet syrup on dhokla for steady glucose.' },
+      { day: 3, bf: '2 Methi Thepla (Low Oil) + 150g Dahi', lunch: '2 Roti + Tindora-Chana Dal + Chaas', dinner: 'Paneer Bhurji (80g) + 1 Jowar Roti', kcal: 1520, pro: 72, tip: 'Use 1 tsp oil total for roasting thepla.' },
+      { day: 4, bf: 'Besan-Palak Puda (2) + Mint Chutney', lunch: 'Gujarati Handvo (2) + Sprouted Kadhi', dinner: 'Soya-Veg Clear Soup + Lauki Sabzi', kcal: 1460, pro: 68, tip: 'Add grated bottle gourd to handvo batter.' },
+      { day: 5, bf: 'Moong Dal Chilla + 50g Paneer', lunch: 'Soya Pulao + Cucumber Raita', dinner: 'Light Dal Dhokli (No Sugar) + Salad', kcal: 1550, pro: 78, tip: 'Soya chunks boost lunch protein by 24g.' },
+      { day: 6, bf: 'Oats-Vegetable Upma + Peanuts', lunch: '2 Phulka + Sev Tameta (Roasted Chana Swap)', dinner: 'Bajra Khichdi + Spiced Buttermilk', kcal: 1490, pro: 62, tip: 'Swap fried sev with roasted chana dal.' },
+      { day: 7, bf: 'Ragi-Moong Uttapam + Sambhar', lunch: '1 Bajra Rotlo + Lasaniya Batata (Light) + Dal', dinner: 'Grilled Tofu/Paneer Salad + Soup', kcal: 1440, pro: 69, tip: 'Keep Sunday dinner light before Monday weigh-in.' },
+      { day: 8, bf: 'Sprouted Moong Poha + Curd', lunch: '2 Multigrain Roti + Chori Sabzi + Chaas', dinner: 'Dudhi-Oats Khichdi + Curd', kcal: 1470, pro: 65, tip: 'Double the sprouts, halve the poha.' },
+      { day: 9, bf: 'Jowar-Methi Dhebra (Baked) + Dahi', lunch: '2 Phulka + Tuver Dal + Gawar Sabzi', dinner: 'Besan-Oats Cheela + Palak Soup', kcal: 1500, pro: 64, tip: 'Baking dhebra cuts 60% of cooking fat.' },
+      { day: 10, bf: 'Steamed Patra (Low Oil) + Sprouts', lunch: '1 Bajra Rotlo + Mag ni Dal + Salad', dinner: '100g Paneer Tikka + Stir-Fry Veggies', kcal: 1510, pro: 75, tip: 'Pair dinner with fiber-rich greens.' },
+      { day: 11, bf: 'Moong-Oats Idli (3) + Chutney', lunch: '2 Roti + Kathiyawadi Sev-Dungri (Light) + Dal', dinner: 'Daliya-Moong Khichdi + Chaas', kcal: 1480, pro: 63, tip: 'Include 1 glass Jeera Chaas post-lunch.' },
+      { day: 12, bf: '2 Methi Thepla + Amul Protein Chaas', lunch: 'Soya-Matar Sabzi + 2 Phulka + Salad', dinner: 'Lauki-Chana Dal Soup + 1 Jowar Roti', kcal: 1530, pro: 80, tip: 'Protein chaas adds 15g protein easily.' },
+      { day: 13, bf: 'Khaman + Boiled Chana Chaat', lunch: '2 Roti + Valor-Papdi + Moong Dal', dinner: 'Palak Paneer (Low Oil) + 1 Phulka', kcal: 1490, pro: 71, tip: 'Chew slowly; finish dinner 2.5 hrs before bed.' },
+      { day: 14, bf: 'Steamed Handvo + Mint Chutney', lunch: '1 Bajra Rotlo + Ringan Olo + Kadhi', dinner: 'Moong Dal Khichdi + Kachumber', kcal: 1460, pro: 65, tip: 'Great gut-friendly Sunday reset.' }
+    ];
+
+    const ALL_INDIA_7_DAY = [
+      { day: 'Mon', region: 'North Indian', menu: 'Besan Chilla -> Rajma + 2 Roti + Salad -> Paneer Tikka + Soup', kcal: 1520, pro: 74, tip: 'Use minimal oil for tadka.' },
+      { day: 'Tue', region: 'South Indian', menu: '3 Ragi Idli + Sambar -> Brown Rice + Dal + Tofu -> Adai Dosa (2)', kcal: 1490, pro: 68, tip: 'Adai dal dosa is naturally high-protein.' },
+      { day: 'Wed', region: 'West (Gujarati)', menu: 'Dudhi Muthia -> Bajra Rotlo + Olo + Kadhi -> Moong Khichdi', kcal: 1460, pro: 64, tip: 'Zero added sugar in dal & kadhi.' },
+      { day: 'Thu', region: 'East Indian', menu: 'Chire-Moong Pulao -> Cholar Dal + 2 Roti + Bhaja -> Soya Curry + Soup', kcal: 1510, pro: 70, tip: 'Roast/air-fry bhaja instead of deep frying.' },
+      { day: 'Fri', region: 'Jain Sattvik', menu: 'Khaman + Sprouts -> Tindora-Chana + 2 Roti -> Dal Dhokli + Salad', kcal: 1450, pro: 62, tip: 'Use ginger-free/root-free spices & hing.' },
+      { day: 'Sat', region: 'Punjabi Light', menu: 'Paneer Paratha (1, Dry) + Curd -> Chole + 2 Phulka -> Soya Bhurji', kcal: 1580, pro: 82, tip: 'Dry-roast paratha, add 1/2 tsp ghee on top.' },
+      { day: 'Sun', region: 'Maharashtrian', menu: 'Kanda-Moong Poha -> Jowar Bhakri + Pithla + Thecha -> Masoor Dal Soup', kcal: 1470, pro: 65, tip: 'Pithla (besan) + Jowar is super filling.' }
+    ];
+
+    const BUDGET_RECIPES = [
+      { name: 'Steamed Dudhi-Oats Muthia', cat: 'Gujarati', cost: 22, time: 20, kcal: 240, pro: 10, ing: 'Bottle gourd, oats, besan, ginger, sesame' },
+      { name: 'Moong Dal Paneer Chilla', cat: 'Breakfast', cost: 28, time: 15, kcal: 320, pro: 22, ing: 'Soaked moong dal, 50g paneer, spinach, spices' },
+      { name: 'Soya Chunks Bhurji', cat: 'High-Protein', cost: 20, time: 15, kcal: 260, pro: 26, ing: '45g soya granules, onion, tomato, turmeric' },
+      { name: 'Kathiyawadi Ringan no Olo', cat: 'Gujarati', cost: 24, time: 25, kcal: 190, pro: 5, ing: 'Roasted brinjal, green garlic, tomato, cumin' },
+      { name: 'Roasted Chana Sprouts Chaat', cat: 'Snacks', cost: 14, time: 5, kcal: 185, pro: 11, ing: 'Roasted chana, moong sprouts, lemon, chaat masala' },
+      { name: 'Khaman Dhokla (No-Sugar)', cat: 'Gujarati', cost: 18, time: 20, kcal: 210, pro: 10, ing: 'Besan, curd, ginger-chili, mustard-curry leaves' },
+      { name: 'Low-Oil Methi Thepla (2)', cat: 'Gujarati', cost: 18, time: 15, kcal: 230, pro: 8, ing: 'Whole wheat, fresh methi, curd, turmeric' },
+      { name: 'Dudhi-Moong Dal Khichdi', cat: 'Dinner', cost: 22, time: 20, kcal: 310, pro: 14, ing: 'Yellow moong dal, brown/white rice, bottle gourd' },
+      { name: 'Besan-Palak Puda', cat: 'Breakfast', cost: 16, time: 12, kcal: 220, pro: 12, ing: 'Besan, chopped spinach, ajwain, green chili' },
+      { name: 'Tindora-Chana Dal Sabzi', cat: 'Gujarati', cost: 25, time: 20, kcal: 210, pro: 9, ing: 'Ivy gourd, soaked chana dal, peanut powder' },
+      { name: 'Soya-Veg Pulao', cat: 'Lunch', cost: 28, time: 25, kcal: 390, pro: 27, ing: 'Soya chunks, basmati rice, peas, whole spices' },
+      { name: 'Bajra Rotlo (1)', cat: 'Gujarati', cost: 10, time: 10, kcal: 170, pro: 5, ing: 'Pearl millet flour, warm water, pinch of salt' },
+      { name: 'Gujarati Handvo (Baked)', cat: 'Gujarati', cost: 26, time: 30, kcal: 280, pro: 11, ing: 'Rice-lentil batter, grated lauki, carrots, sesame' },
+      { name: 'Palak-Tofu/Paneer Bhurji', cat: 'High-Protein', cost: 40, time: 15, kcal: 290, pro: 21, ing: '80g paneer/tofu, spinach puree, garlic, cumin' },
+      { name: 'Oats-Soya Upma', cat: 'Breakfast', cost: 22, time: 15, kcal: 310, pro: 21, ing: 'Rolled oats, soya granules, mustard, veggies' },
+      { name: 'Punjabi Rajma Masala (Light)', cat: 'Lunch', cost: 26, time: 30, kcal: 280, pro: 15, ing: 'Kidney beans, tomato-onion gravy, garam masala' },
+      { name: 'Ragi-Moong Idli (3)', cat: 'Breakfast', cost: 20, time: 20, kcal: 240, pro: 10, ing: 'Ragi flour, moong dal batter, curd' },
+      { name: 'Spiced Masala Kadhi', cat: 'Gujarati', cost: 16, time: 15, kcal: 120, pro: 6, ing: 'Buttermilk, 2 tbsp besan, ginger, curry leaves' },
+      { name: 'Jowar Bhakri + Pithla', cat: 'Lunch', cost: 22, time: 20, kcal: 330, pro: 13, ing: 'Jowar flour, besan, garlic, green chili' },
+      { name: 'High-Protein Kala Chana Chaat', cat: 'Snacks', cost: 16, time: 10, kcal: 220, pro: 12, ing: 'Boiled black chickpeas, onion, tomato, lemon' },
+      { name: 'Sattu Stuffed Roti (1)', cat: 'Lunch', cost: 18, time: 15, kcal: 240, pro: 11, ing: 'Whole wheat, roasted gram flour, ajwain, lemon' },
+      { name: 'Masoor Dal Clear Soup', cat: 'Dinner', cost: 15, time: 15, kcal: 170, pro: 12, ing: 'Red lentils, garlic, black pepper, coriander' },
+      { name: 'Roasted Makhana Bhel', cat: 'Snacks', cost: 24, time: 8, kcal: 160, pro: 5, ing: 'Fox nuts, cucumber, tomato, roasted peanuts' },
+      { name: 'Adai Multi-Dal Dosa', cat: 'Breakfast', cost: 22, time: 15, kcal: 280, pro: 14, ing: 'Toor, chana, moong, urad dal, red chili' },
+      { name: 'Lauki-Chana Dal Curry', cat: 'Dinner', cost: 20, time: 20, kcal: 210, pro: 10, ing: 'Bottle gourd, chana dal, cumin, tomato' },
+      { name: 'Curd-Cucumber Kachumber', cat: 'Snacks', cost: 15, time: 5, kcal: 110, pro: 6, ing: 'Low-fat curd, cucumber, roasted cumin' },
+      { name: 'Soya-Oats Tikki (3 pcs)', cat: 'High-Protein', cost: 24, time: 20, kcal: 250, pro: 22, ing: 'Soya granules, oats, boiled potato, coriander' },
+      { name: 'Jain Dal Dhokli (Light)', cat: 'Gujarati', cost: 24, time: 25, kcal: 320, pro: 13, ing: 'Toor dal, whole wheat strips, kokum, peanuts' },
+      { name: 'Daliya-Vegetable Khichdi', cat: 'Dinner', cost: 20, time: 20, kcal: 290, pro: 11, ing: 'Broken wheat, moong dal, carrots, peas' },
+      { name: 'Sprouted Moth Usal', cat: 'Lunch', cost: 20, time: 20, kcal: 230, pro: 14, ing: 'Moth beans, kokum, onion, spices' },
+      { name: 'Bhindi Masala (Zero-Stick)', cat: 'Lunch', cost: 22, time: 15, kcal: 130, pro: 3, ing: 'Okra, amchur, coriander powder, 1 tsp oil' },
+      { name: 'Grilled Paneer Tikka (100g)', cat: 'High-Protein', cost: 42, time: 20, kcal: 290, pro: 20, ing: 'Paneer, hung curd, capsicum, tandoori masala' },
+      { name: 'Palak-Corn-Pea Stir Fry', cat: 'Dinner', cost: 25, time: 12, kcal: 180, pro: 8, ing: 'Spinach, sweet corn, green peas, garlic' },
+      { name: 'Moong Dal-Oats Pancakes', cat: 'Breakfast', cost: 20, time: 15, kcal: 250, pro: 14, ing: 'Moong dal, oats, grated carrot, ginger' },
+      { name: 'Chole-Spinach Salad Bowl', cat: 'High-Protein', cost: 24, time: 10, kcal: 260, pro: 14, ing: 'Boiled chickpeas, baby spinach, lemon, cumin' },
+      { name: 'Gawar-Dhokli Sabzi', cat: 'Gujarati', cost: 22, time: 20, kcal: 215, pro: 9, ing: 'Cluster beans, besan dumplings, ajwain' },
+      { name: 'Tofu-Broccoli Stir Fry', cat: 'High-Protein', cost: 44, time: 15, kcal: 240, pro: 20, ing: '100g tofu, broccoli, soy sauce, garlic' },
+      { name: 'Peanuts-Cucumber Kosambari', cat: 'Snacks', cost: 16, time: 8, kcal: 170, pro: 8, ing: 'Soaked moong dal, cucumber, crushed peanuts' },
+      { name: 'Valor-Papdi Light Sabzi', cat: 'Gujarati', cost: 24, time: 20, kcal: 185, pro: 8, ing: 'Broad beans, ajwain, garlic, green chili' },
+      { name: 'Sattu-Curd Savory Bowl', cat: 'High-Protein', cost: 18, time: 5, kcal: 210, pro: 14, ing: '40g sattu, 100g curd, roasted jeera, mint' }
+    ];
+
+    const SMART_SWAPS = [
+      { old: 'Fried Sev / Farsan (50g)', swap: 'Roasted Chana (40g)', saved: '140 kcal', benefit: '+8g Protein, Zero Trans Fat' },
+      { old: 'White Rice (200g)', swap: 'Moong Dal Khichdi / Daliya', saved: '75 kcal', benefit: '+9g Protein, Low GI' },
+      { old: 'Chai with 2 tsp Sugar', swap: 'Masala Chaas / Black Coffee', saved: '95 kcal', benefit: 'Zero Sugar Spike, Probiotic' },
+      { old: 'Deep-Fried Muthia / Bhajiya', swap: 'Steamed Dudhi-Oats Muthia', saved: '190 kcal', benefit: 'High Fiber, Heart-Safe' },
+      { old: 'Butter Naan / Maida Roti', swap: 'Bajra / Jowar / Phulka Roti', saved: '160 kcal', benefit: 'Complex Carbs, High Satiety' },
+      { old: 'Creamy Paneer Butter Masala', swap: 'Grilled Paneer Tikka / Bhurji', saved: '240 kcal', benefit: 'Same Protein, 70% Less Fat' },
+      { old: 'Packaged Fruit Juice', swap: 'Whole Guava / Apple + Water', saved: '110 kcal', benefit: '+5g Fiber, Zero Liquid Sugar' },
+      { old: 'Sweetened Lassi', swap: 'Amul High-Protein Masala Chaas', saved: '165 kcal', benefit: '+15g Protein, Low Carb' },
+      { old: 'Biscuits / Khari (4 pcs)', swap: 'Roasted Makhana (25g)', saved: '150 kcal', benefit: 'Zero Maida & Palm Oil' },
+      { old: 'Sweet Gujarati Dal (Sugar)', swap: 'Kokum-Tomato Tangy Dal', saved: '60 kcal', benefit: 'Better Insulin Sensitivity' },
+      { old: 'Potato Sabzi (Daily)', swap: 'Lauki / Bhindi / Tindora', saved: '110 kcal', benefit: 'High Volume, Low Calorie' },
+      { old: 'Cheese Sandwich', swap: 'Moong Dal Paneer Chilla', saved: '130 kcal', benefit: '+12g Protein, Gluten-Free' },
+      { old: 'Evening Samosa (1)', swap: 'Sprouted Moong Chaat', saved: '180 kcal', benefit: '+9g Protein, Gut Friendly' },
+      { old: 'Ice Cream / Mithai', swap: 'Greek Curd + Cocoa + 1 Date', saved: '210 kcal', benefit: 'High Protein, Guilt-Free' },
+      { old: 'Full-Fat Milk (300ml)', swap: 'Skimmed / Toned Milk + Soya', saved: '90 kcal', benefit: 'Leaner Macro Ratio' }
+    ];
+
+    const NUTRITION_DRINKS = [
+      { name: 'Sattu Masala Cooler', cat: 'Protein', kcal: 120, pro: 8, cost: 10, timing: 'Mid-Morning / Post-Walk', recipe: '30g Sattu + 250ml cold water + lemon + roasted jeera + black salt' },
+      { name: 'Amul High-Protein Masala Chaas', cat: 'Protein', kcal: 105, pro: 15, cost: 25, timing: 'Mid-Morning / Lunch', recipe: '1 tetrapack chilled (200ml) with pinch of mint & jeera' },
+      { name: 'Paneer-Cocoa Protein Shake', cat: 'Protein', kcal: 210, pro: 16, cost: 32, timing: 'Post-Workout', recipe: '75g low-fat paneer + 1 tbsp cocoa + 200ml water + 1 date blended smooth' },
+      { name: 'Peanut-Banana-Oats Shake', cat: 'Mass/Energy', kcal: 310, pro: 12, cost: 22, timing: 'Pre-Workout / Breakfast', recipe: '1 small banana + 1 tbsp peanut butter + 20g oats + 200ml toned milk' },
+      { name: 'Whey / Plant Protein Water Shake', cat: 'Protein', kcal: 120, pro: 24, cost: 65, timing: 'Post-Workout', recipe: '1 scoop unflavored/chocolate protein + 250ml chilled water' },
+      { name: 'Jeera-Ajwain Detox Water', cat: 'Detox', kcal: 15, pro: 0.5, cost: 3, timing: 'Early Morning', recipe: 'Boil 1 tsp jeera + 1/2 tsp ajwain in 300ml water, strain warm' },
+      { name: 'Amla-Ginger Immunity Shot', cat: 'Detox', kcal: 25, pro: 0.5, cost: 6, timing: 'Early Morning', recipe: '1 fresh amla + 1 inch ginger + pinch black pepper blended & strained' },
+      { name: 'Chia-Lemon Hydration Cooler', cat: 'Hydration', kcal: 40, pro: 1.5, cost: 6, timing: 'Mid-Morning', recipe: '1 tsp soaked chia seeds + 300ml water + 1/2 lemon + mint' },
+      { name: 'Methi Seeds Gut Water', cat: 'Detox', kcal: 20, pro: 1, cost: 3, timing: 'Early Morning', recipe: 'Soak 1 tsp fenugreek seeds overnight, drink water & chew seeds' },
+      { name: 'Classic Spiced Buttermilk (Chaas)', cat: 'Gut', kcal: 55, pro: 3.5, cost: 8, timing: 'With Lunch', recipe: '60g curd + 200ml water + hing + ginger + coriander + jeera' },
+      { name: 'Soya Milk-Coffee Cold Brew', cat: 'Protein', kcal: 110, pro: 9, cost: 24, timing: 'Pre-Workout', recipe: '200ml unsweetened soya milk + 1 tsp coffee + ice + cinnamon' },
+      { name: 'Spinach-Cucumber Green Smoothie', cat: 'Detox', kcal: 70, pro: 3, cost: 15, timing: 'Mid-Morning', recipe: 'Handful spinach + 1/2 cucumber + lemon + mint + 200ml water' },
+      { name: 'Haldi-Black Pepper Golden Milk', cat: 'Recovery', kcal: 125, pro: 6, cost: 14, timing: 'Before Bed', recipe: '200ml toned milk + 1/2 tsp turmeric + pinch black pepper + cardamom' },
+      { name: 'Kokum-Jeera Summer Cooler', cat: 'Hydration', kcal: 30, pro: 0, cost: 8, timing: 'Afternoon', recipe: '2 tbsp unsweetened kokum extract + 250ml water + roasted cumin' },
+      { name: 'Roasted Chana-Sattu Cocoa Shake', cat: 'Protein', kcal: 165, pro: 11, cost: 14, timing: 'Evening Snack', recipe: '35g sattu + 1 tsp cocoa + 200ml water + stevia/1/2 date' },
+      { name: 'Tender Coconut Electrolyte', cat: 'Hydration', kcal: 48, pro: 0.5, cost: 35, timing: 'Post-Cardio', recipe: '250ml fresh nariyal pani with pinch of pink salt' },
+      { name: 'Cinnamon-ACV Metabolic Drink', cat: 'Detox', kcal: 12, pro: 0, cost: 6, timing: 'Before Lunch', recipe: '1 tsp apple cider vinegar + pinch cinnamon in 250ml water' },
+      { name: 'Almond-Saffron Light Milk', cat: 'Recovery', kcal: 130, pro: 5, cost: 20, timing: 'Night', recipe: '6 soaked almonds blended with 200ml water/milk + 2 strands kesar' },
+      { name: 'Beetroot-Carrot-Amla Juice', cat: 'Energy', kcal: 85, pro: 2, cost: 18, timing: 'Pre-Workout', recipe: '1/2 beetroot + 1 carrot + 1 amla + ginger blended with fiber' },
+      { name: 'Mint-Tulsi Green Tea', cat: 'Detox', kcal: 5, pro: 0, cost: 5, timing: 'Evening', recipe: 'Steep green tea bag + 4 tulsi leaves + mint for 3 mins' },
+      { name: 'Ragi Malt (Unsweetened Savoury)', cat: 'Energy', kcal: 140, pro: 5, cost: 10, timing: 'Mid-Morning', recipe: '2 tbsp ragi flour cooked in water + 50g curd + jeera + salt' },
+      { name: 'Flax-Berry/Curd Smoothie', cat: 'Gut', kcal: 155, pro: 8, cost: 28, timing: 'Breakfast / Snack', recipe: '100g curd + 1 tbsp ground flaxseed + seasonal fruit + water' },
+      { name: 'DIY Lemon-Salt-Electrolyte', cat: 'Hydration', kcal: 15, pro: 0, cost: 4, timing: 'During Workout', recipe: '500ml water + 1/2 lemon + 1/4 tsp pink salt + mint' },
+      { name: 'Black Coffee Pre-Workout', cat: 'Energy', kcal: 5, pro: 0, cost: 6, timing: '30m Pre-Workout', recipe: '1 tsp instant/brewed coffee + 200ml hot water, zero sugar' },
+      { name: 'Ashwagandha-Warm Milk Tonic', cat: 'Recovery', kcal: 120, pro: 6, cost: 16, timing: 'Before Sleep', recipe: '200ml warm toned milk + 1/2 tsp ashwagandha + nutmeg' }
+    ];
+
+    const FOOD_DB = [
+      { name: 'Soya Chunks (Dry, 100g)', kcal: 345, pro: 52, fiber: 13, gi: 15, satiety: 'Very High' },
+      { name: 'Low-Fat Paneer (100g)', kcal: 215, pro: 20, fiber: 0, gi: 27, satiety: 'High' },
+      { name: 'Firm Tofu (100g)', kcal: 144, pro: 17, fiber: 2.3, gi: 15, satiety: 'High' },
+      { name: 'Roasted Chana (100g)', kcal: 369, pro: 21, fiber: 12, gi: 28, satiety: 'Very High' },
+      { name: 'Moong Dal (Dry, 100g)', kcal: 347, pro: 24, fiber: 16, gi: 38, satiety: 'High' },
+      { name: 'Masoor Dal (Dry, 100g)', kcal: 352, pro: 25, fiber: 11, gi: 30, satiety: 'High' },
+      { name: 'Besan / Gram Flour (100g)', kcal: 387, pro: 22, fiber: 11, gi: 35, satiety: 'High' },
+      { name: 'Sattu Flour (100g)', kcal: 390, pro: 21, fiber: 10, gi: 32, satiety: 'High' },
+      { name: 'Amul High-Protein Chaas (200ml)', kcal: 105, pro: 15, fiber: 0, gi: 20, satiety: 'High' },
+      { name: 'Whey / Plant Protein (1 scoop 30g)', kcal: 120, pro: 24, fiber: 1, gi: 18, satiety: 'High' },
+      { name: 'Roasted Peanuts (100g)', kcal: 567, pro: 26, fiber: 8.5, gi: 14, satiety: 'High' },
+      { name: 'Sprouted Moong (100g)', kcal: 30, pro: 3.1, fiber: 1.8, gi: 25, satiety: 'Very High' },
+      { name: 'Rajma / Kidney Beans (Dry 100g)', kcal: 333, pro: 23, fiber: 15, gi: 29, satiety: 'Very High' },
+      { name: 'Kabuli Chana / Chickpeas (100g)', kcal: 364, pro: 19, fiber: 17, gi: 28, satiety: 'Very High' },
+      { name: 'Rolled Oats (100g)', kcal: 389, pro: 13, fiber: 10.6, gi: 55, satiety: 'High' },
+      { name: 'Bajra Flour (100g)', kcal: 361, pro: 11.6, fiber: 11.5, gi: 54, satiety: 'High' },
+      { name: 'Jowar Flour (100g)', kcal: 349, pro: 10.4, fiber: 9.7, gi: 62, satiety: 'High' },
+      { name: 'Whole Wheat Atta (100g)', kcal: 340, pro: 12, fiber: 11, gi: 65, satiety: 'Medium' },
+      { name: 'Toned Curd / Dahi (100g)', kcal: 60, pro: 3.5, fiber: 0, gi: 35, satiety: 'Medium' },
+      { name: 'Greek Yogurt / Hung Curd (100g)', kcal: 95, pro: 10, fiber: 0, gi: 25, satiety: 'High' },
+      { name: 'Bottle Gourd / Dudhi (100g)', kcal: 15, pro: 0.6, fiber: 1.2, gi: 15, satiety: 'Very High' },
+      { name: 'Spinach / Palak (100g)', kcal: 23, pro: 2.9, fiber: 2.2, gi: 15, satiety: 'High' },
+      { name: 'Almonds (30g)', kcal: 174, pro: 6.3, fiber: 3.7, gi: 15, satiety: 'High' },
+      { name: 'Chia Seeds (15g)', kcal: 73, pro: 2.5, fiber: 5.2, gi: 15, satiety: 'High' },
+      { name: 'Pumpkin Seeds (30g)', kcal: 168, pro: 9, fiber: 1.8, gi: 15, satiety: 'High' }
+    ];
+
+    const HOME_WORKOUT_SPLIT = [
+      {
+        day: 'Monday', focus: 'Upper Push & Core',
+        bw: ['Incline / Standard Push-ups (3x12)', 'Pike Push-ups (3x10)', 'Chair Dips (3x12)', 'Plank Shoulder Taps (3x20)', 'Dead Bug Core (3x16)'],
+        db: ['Dumbbell Floor Press (3x12)', 'DB Overhead Press (3x12)', 'Band Chest Fly (3x15)', 'DB Overhead Tricep Ext (3x12)', 'Weighted Russian Twists (3x20)']
+      },
+      {
+        day: 'Tuesday', focus: 'Lower Body & Glutes',
+        bw: ['Bodyweight Squats (4x15)', 'Reverse Lunges (3x12/leg)', 'Glute Bridges (3x15)', 'Wall Sit (3x45 sec)', 'Calf Raises (3x20)'],
+        db: ['Goblet Squats (4x12)', 'DB Romanian Deadlifts (3x12)', 'DB Split Squats (3x10/leg)', 'Band Lateral Walks (3x15/side)', 'Weighted Calf Raises (3x20)']
+      },
+      {
+        day: 'Wednesday', focus: 'Active Cardio & Mobility',
+        bw: ['Brisk Walk / Spot Jog (25 min)', 'Surya Namaskar (6 rounds)', 'Cat-Cow & Thoracic Twist (5 min)', 'Anulom Vilom Pranayama (5 min)'],
+        db: ['Jump Rope / March + Band Pull-Aparts (20 min)', 'Light DB Farmers Carry (3x45s)', 'Full Body Mobility Flow (10 min)', 'Pranayama (5 min)']
+      },
+      {
+        day: 'Thursday', focus: 'Upper Pull & Posture',
+        bw: ['Doorframe / Towel Rows (4x12)', 'Superman Back Extensions (3x15)', 'Prone Y-T-W Raises (3x12)', 'Side Plank (3x30s/side)', 'Bird-Dog (3x14)'],
+        db: ['DB Bent-Over Rows (4x12)', 'Band Face Pulls (3x15)', 'DB Hammer Curls (3x12)', 'DB Rear Delt Fly (3x15)', 'Hollow Body Hold (3x30s)']
+      },
+      {
+        day: 'Friday', focus: 'Full-Body Metabolic HIIT',
+        bw: ['Jumping Jacks (3x40s)', 'Mountain Climbers (3x30s)', 'Squat to Calf Raise (3x15)', 'Burpee Step-Backs (3x10)', 'Bicycle Crunches (3x20)'],
+        db: ['DB Thrusters (3x12)', 'DB Swings / RDL (3x15)', 'Band High Pulls (3x15)', 'DB Renegade Rows (3x10)', 'Plank Hold (3x45s)']
+      },
+      {
+        day: 'Saturday', focus: 'Desi Akhada & Core Strength',
+        bw: ['Desi Dand (Hindu Push-ups 3x10)', 'Baithak (Hindu Squats 3x20)', 'Leg Raises (3x12)', 'Bear Crawl Hold (3x30s)', 'Kapalbhati + Stretching (10m)'],
+        db: ['DB Clean & Press (3x10)', 'Weighted Baithak (3x15)', 'Band Woodchoppers (3x12/side)', 'DB Suitcase Carry (3x30s)', 'Yoga Cool-Down (10m)']
+      },
+      {
+        day: 'Sunday', focus: 'Rest, Walk & Recovery',
+        bw: ['Leisurely 8,500+ Steps Walk', '12-Min Full Body Stretch', 'Deep Breathing & Hydration'],
+        db: ['Leisurely 8,500+ Steps Walk', 'Band Shoulder Dislocates', '12-Min Full Body Stretch']
+      }
+    ];
+
+    const GYM_PPL_EXERCISES = [
+      // Push A
+      { id: 'g1', day: 'Day 1: Push A', name: 'Flat Barbell Bench Press', sets: 4, reps: '8-10', rest: '90s' },
+      { id: 'g2', day: 'Day 1: Push A', name: 'Incline Dumbbell Press', sets: 3, reps: '10-12', rest: '75s' },
+      { id: 'g3', day: 'Day 1: Push A', name: 'Seated DB Shoulder Press', sets: 3, reps: '10-12', rest: '75s' },
+      { id: 'g4', day: 'Day 1: Push A', name: 'Cable Lateral Raises', sets: 3, reps: '15', rest: '60s' },
+      { id: 'g5', day: 'Day 1: Push A', name: 'Cable Rope Tricep Pushdown', sets: 3, reps: '12-15', rest: '60s' },
+      { id: 'g6', day: 'Day 1: Push A', name: 'Overhead Cable Tricep Ext', sets: 3, reps: '12-15', rest: '60s' },
+      // Pull A
+      { id: 'g7', day: 'Day 2: Pull A', name: 'Lat Pulldown (Wide Grip)', sets: 4, reps: '10-12', rest: '75s' },
+      { id: 'g8', day: 'Day 2: Pull A', name: 'Seated Cable Row', sets: 4, reps: '10-12', rest: '75s' },
+      { id: 'g9', day: 'Day 2: Pull A', name: 'Chest-Supported T-Bar Row', sets: 3, reps: '10-12', rest: '75s' },
+      { id: 'g10', day: 'Day 2: Pull A', name: 'Face Pulls (Rope)', sets: 3, reps: '15-20', rest: '60s' },
+      { id: 'g11', day: 'Day 2: Pull A', name: 'EZ-Bar Bicep Curls', sets: 3, reps: '10-12', rest: '60s' },
+      { id: 'g12', day: 'Day 2: Pull A', name: 'DB Hammer Curls', sets: 3, reps: '12', rest: '60s' },
+      // Legs A
+      { id: 'g13', day: 'Day 3: Legs A', name: 'Barbell Back Squat / Hack Squat', sets: 4, reps: '8-10', rest: '120s' },
+      { id: 'g14', day: 'Day 3: Legs A', name: 'Romanian Deadlift (DB/BB)', sets: 3, reps: '10-12', rest: '90s' },
+      { id: 'g15', day: 'Day 3: Legs A', name: 'Leg Press Machine', sets: 3, reps: '12-15', rest: '90s' },
+      { id: 'g16', day: 'Day 3: Legs A', name: 'Seated Leg Curl', sets: 3, reps: '12-15', rest: '60s' },
+      { id: 'g17', day: 'Day 3: Legs A', name: 'Standing Calf Raises', sets: 4, reps: '15-20', rest: '45s' },
+      { id: 'g18', day: 'Day 3: Legs A', name: 'Hanging Knee Raises', sets: 3, reps: '15', rest: '45s' },
+      // Push B
+      { id: 'g19', day: 'Day 4: Push B', name: 'Machine Chest Press', sets: 4, reps: '10-12', rest: '75s' },
+      { id: 'g20', day: 'Day 4: Push B', name: 'Pec Deck Machine Fly', sets: 3, reps: '12-15', rest: '60s' },
+      { id: 'g21', day: 'Day 4: Push B', name: 'Arnold Dumbbell Press', sets: 3, reps: '10-12', rest: '75s' },
+      { id: 'g22', day: 'Day 4: Push B', name: 'DB Lateral Raises', sets: 4, reps: '15', rest: '60s' },
+      { id: 'g23', day: 'Day 4: Push B', name: 'Assisted / Parallel Dips', sets: 3, reps: '10-12', rest: '75s' },
+      { id: 'g24', day: 'Day 4: Push B', name: 'Single-Arm Cable Kickback', sets: 3, reps: '12-15', rest: '45s' },
+      // Pull B
+      { id: 'g25', day: 'Day 5: Pull B', name: 'Assisted Pull-ups / Neutral Lat Pulldown', sets: 4, reps: '8-12', rest: '90s' },
+      { id: 'g26', day: 'Day 5: Pull B', name: 'Single-Arm DB Row', sets: 3, reps: '10-12', rest: '75s' },
+      { id: 'g27', day: 'Day 5: Pull B', name: 'Straight-Arm Cable Pulldown', sets: 3, reps: '12-15', rest: '60s' },
+      { id: 'g28', day: 'Day 5: Pull B', name: 'Reverse Pec Deck (Rear Delts)', sets: 3, reps: '15', rest: '60s' },
+      { id: 'g29', day: 'Day 5: Pull B', name: 'Incline DB Bicep Curls', sets: 3, reps: '12', rest: '60s' },
+      { id: 'g30', day: 'Day 5: Pull B', name: 'Cable Rope Hammer Curls', sets: 3, reps: '12-15', rest: '60s' },
+      // Legs B
+      { id: 'g31', day: 'Day 6: Legs B', name: 'Bulgarian Split Squats (DB)', sets: 3, reps: '10/leg', rest: '90s' },
+      { id: 'g32', day: 'Day 6: Legs B', name: 'Leg Extension Machine', sets: 3, reps: '12-15', rest: '60s' },
+      { id: 'g33', day: 'Day 6: Legs B', name: 'Lying Leg Curl', sets: 3, reps: '12-15', rest: '60s' },
+      { id: 'g34', day: 'Day 6: Legs B', name: 'Hip Thrust / Glute Bridge Machine', sets: 3, reps: '12', rest: '75s' },
+      { id: 'g35', day: 'Day 6: Legs B', name: 'Seated Calf Raises', sets: 4, reps: '15-20', rest: '45s' },
+      { id: 'g36', day: 'Day 6: Legs B', name: 'Cable Woodchoppers', sets: 3, reps: '12/side', rest: '45s' }
+    ];
+
+    const EXERCISE_LIBRARY = [
+      { name: 'Standard Push-Up', cat: 'Bodyweight', target: 'Chest, Triceps', cue: 'Keep body in a straight line, elbows at 45°.' },
+      { name: 'Bodyweight Squat', cat: 'Bodyweight', target: 'Quads, Glutes', cue: 'Chest up, knees track over toes, hip crease below knee.' },
+      { name: 'Forearm Plank', cat: 'Bodyweight', target: 'Core', cue: 'Squeeze glutes & abs, do not let lower back sag.' },
+      { name: 'Reverse Lunge', cat: 'Bodyweight', target: 'Legs, Balance', cue: 'Step back softly, 90° bend in both knees.' },
+      { name: 'Goblet Squat', cat: 'Dumbbell', target: 'Quads, Core', cue: 'Hold DB vertically at chest, sit deep between heels.' },
+      { name: 'DB Romanian Deadlift', cat: 'Dumbbell', target: 'Hamstrings, Glutes', cue: 'Hinge at hips, keep DBs close to shins, flat back.' },
+      { name: 'DB Overhead Press', cat: 'Dumbbell', target: 'Shoulders', cue: 'Brace core, press straight overhead without arching back.' },
+      { name: 'Band Pull-Aparts', cat: 'Resistance Band', target: 'Rear Delts, Posture', cue: 'Arms straight, pull band to chest, squeeze shoulder blades.' },
+      { name: 'Band Face Pulls', cat: 'Resistance Band', target: 'Upper Back', cue: 'Pull toward forehead with external shoulder rotation.' },
+      { name: 'Desi Dand (Hindu Push-Up)', cat: 'Desi Akhada', target: 'Full Upper Body', cue: 'Swoop chest low from downward dog into upward dog.' },
+      { name: 'Desi Baithak (Hindu Squat)', cat: 'Desi Akhada', target: 'Quads, Stamina', cue: 'Rhythmic deep squats with arm swing, stay light on feet.' },
+      { name: 'Surya Namaskar', cat: 'Yoga & Pranayama', target: 'Full Body Mobility', cue: 'Synchronize breath with all 12 flowing postures.' },
+      { name: 'Anulom Vilom', cat: 'Yoga & Pranayama', target: 'Stress & Cortisol', cue: 'Alternate nostril breathing, slow 4s inhale & 4s exhale.' },
+      { name: 'Kapalbhati', cat: 'Yoga & Pranayama', target: 'Core & Digestion', cue: 'Passive inhale, sharp rhythmic exhale through nose.' }
+    ];
+
+    const BONUS_CIRCUITS = [
+      { name: '10-Min Fat-Burn HIIT', type: 'HIIT', desc: '40s work / 20s rest: Jumping Jacks, Squats, Mountain Climbers, High Knees (2 rounds).' },
+      { name: '8-Min Core Sculptor', type: 'Core', desc: 'Plank, Dead Bug, Bicycle Crunches, Side Plank (2 rounds).' },
+      { name: '4-Min Tabata Finisher', type: 'Tabata', desc: '20s max effort / 10s rest x 8 rounds: Burpee Step-Backs & Squat Jumps.' },
+      { name: '15-Min Morning Yoga Flow', type: 'Yoga', desc: '6 Surya Namaskars + Warrior I/II + Child Pose + Anulom Vilom.' },
+      { name: '7-Min Desk Mobility Reset', type: 'Mobility', desc: 'Neck rolls, thoracic twists, doorway chest stretch, hip flexor opener.' },
+      { name: '12-Min Desi Akhada Burn', type: 'Desi', desc: '3 rounds: 10 Dand + 20 Baithak + 30s Plank.' },
+      { name: '10-Min Low-Impact Cardio', type: 'Cardio', desc: 'Zero-jump brisk march, step touches, shadow boxing, standing crunches.' },
+      { name: '15-Min Dumbbell Full-Body', type: 'Strength', desc: 'Goblet Squats, DB Rows, Floor Press, RDL (3x12 each).' },
+      { name: '10-Min Posture Fixer', type: 'Mobility', desc: 'Wall angels, band pull-aparts, chin tucks, cat-cow.' },
+      { name: '12-Min Glute & Leg Burner', type: 'Lower', desc: 'Squats, Lunges, Glute Bridges, Wall Sit (3 rounds).' },
+      { name: '8-Min Evening De-Stress', type: 'Yoga', desc: 'Legs-up-the-wall, supine twist, Bhramari Pranayama.' },
+      { name: '10-Min Upper Body Pump', type: 'Upper', desc: 'Push-ups, Chair Dips, Towel Rows, Pike Push-ups.' },
+      { name: '20-Min Indoor 2,500 Steps', type: 'Cardio', desc: 'Spot walking intervals with arm swings & knee lifts.' },
+      { name: '10-Min Resistance Band Burn', type: 'Band', desc: 'Banded squats, rows, chest press, bicep curls.' },
+      { name: '6-Min Standing Abs', type: 'Core', desc: 'Knee-to-elbow twists, side bends, standing marches.' },
+      { name: '15-Min Runner/Walker Recovery', type: 'Mobility', desc: 'Calf stretch, hamstring fold, pigeon pose, ankle circles.' },
+      { name: '10-Min Travel Hotel Workout', type: 'Bodyweight', desc: 'Zero equipment: Incline push-ups, squats, lunges, plank.' },
+      { name: '5-Min Pre-Meal Glucose Walk', type: 'Cardio', desc: 'Light indoor/outdoor walk 10 mins post-meal to blunt glucose spike.' }
+    ];
+
+    const MET_ACTIVITIES = [
+      { name: 'Brisk Walking (5.5 km/h)', met: 4.3 },
+      { name: 'Power Walking (6.5 km/h)', met: 5.0 },
+      { name: 'Jogging (8 km/h)', met: 8.3 },
+      { name: 'Running (10 km/h)', met: 9.8 },
+      { name: 'Cycling (Moderate)', met: 6.8 },
+      { name: 'Home Bodyweight Workout', met: 5.5 },
+      { name: 'Gym Weight Training', met: 5.0 },
+      { name: 'HIIT / Tabata Circuit', met: 8.5 },
+      { name: 'Surya Namaskar (Flow)', met: 4.8 },
+      { name: 'Hatha Yoga & Stretching', met: 2.8 },
+      { name: 'Jump Rope (Moderate)', met: 10.0 },
+      { name: 'Swimming (Moderate)', met: 7.0 },
+      { name: 'Badminton (Casual)', met: 5.5 },
+      { name: 'Cricket (Active)', met: 4.8 },
+      { name: 'Stair Climbing', met: 8.0 },
+      { name: 'Dancing / Garba', met: 6.5 },
+      { name: 'Desi Dand & Baithak', met: 7.2 },
+      { name: 'Elliptical Trainer', met: 5.8 },
+      { name: 'Rowing Machine', met: 7.0 },
+      { name: 'Household Chores (Active)', met: 3.3 },
+      { name: 'Hiking / Trail Walk', met: 6.0 },
+      { name: 'Pilates / Core', met: 3.8 },
+      { name: 'Table Tennis', met: 4.0 },
+      { name: 'Slow Leisure Walk', met: 2.8 },
+      { name: 'Standing Desk Work', met: 1.8 }
+    ];
+
+    const STRENGTH_BENCHMARKS = [
+      { id: 'sb1', name: 'Standard Push-ups (Max Reps)', target: '20+ reps' },
+      { id: 'sb2', name: 'Forearm Plank Hold', target: '90+ sec' },
+      { id: 'sb3', name: 'Bodyweight Squats (Unbroken)', target: '40+ reps' },
+      { id: 'sb4', name: 'Wall Sit Hold', target: '60+ sec' },
+      { id: 'sb5', name: 'Dead Hang / Pull-ups', target: '45s / 5+ reps' },
+      { id: 'sb6', name: '5 km Walk / Run Time', target: '< 45 min' },
+      { id: 'sb7', name: 'Surya Namaskar Rounds', target: '12 rounds' },
+      { id: 'sb8', name: 'Goblet Squat Weight (kg)', target: '16+ kg' },
+      { id: 'sb9', name: 'DB Bench Press (Each Hand)', target: '15+ kg' },
+      { id: 'sb10', name: 'DB Row (Each Hand)', target: '17.5+ kg' },
+      { id: 'sb11', name: 'Barbell Squat (kg)', target: '1x Bodyweight' },
+      { id: 'sb12', name: 'Romanian Deadlift (kg)', target: '0.8x Bodyweight' },
+      { id: 'sb13', name: 'Desi Dand (Unbroken)', target: '15+ reps' },
+      { id: 'sb14', name: 'Desi Baithak (Unbroken)', target: '35+ reps' },
+      { id: 'sb15', name: 'Single-Leg Balance (Eyes Closed)', target: '30 sec' },
+      { id: 'sb16', name: 'Toe Touch Flexibility', target: 'Palms to Floor' }
+    ];
+
+    const MOBILITY_12_MIN = [
+      { min: '0-2m', move: 'Neck Circles & Shoulder Rolls', benefit: 'Releases upper trap tension' },
+      { min: '2-4m', move: 'Cat-Cow & Thoracic Openers', benefit: 'Spinal lubrication & posture' },
+      { min: '4-6m', move: 'World’s Greatest Stretch (L/R)', benefit: 'Hips, hamstrings & T-spine' },
+      { min: '6-8m', move: 'Deep Malasana (Garland Squat)', benefit: 'Ankle & hip mobility, gut health' },
+      { min: '8-10m', move: 'Standing Hamstring & Calf Stretch', benefit: 'Relieves walking/running tightness' },
+      { min: '10-12m', move: 'Child’s Pose + Deep Belly Breaths', benefit: 'Nervous system recovery' }
+    ];
+
+    const DEFAULT_SHOPPING = [
+      { id: 's1', name: 'Soya Chunks (1 kg)', qty: '1', price: 150, bought: false },
+      { id: 's2', name: 'Moong Dal (1 kg)', qty: '1', price: 135, bought: false },
+      { id: 's3', name: 'Toor / Masoor Dal (1 kg)', qty: '1', price: 145, bought: false },
+      { id: 's4', name: 'Roasted Chana (500g)', qty: '1', price: 85, bought: false },
+      { id: 's5', name: 'Besan / Gram Flour (1 kg)', qty: '1', price: 105, bought: false },
+      { id: 's6', name: 'Sattu Flour (500g)', qty: '1', price: 90, bought: false },
+      { id: 's7', name: 'Rolled Oats (1 kg)', qty: '1', price: 185, bought: false },
+      { id: 's8', name: 'Bajra / Jowar Flour (1 kg)', qty: '1', price: 65, bought: false },
+      { id: 's9', name: 'Whole Wheat Atta (5 kg)', qty: '1', price: 220, bought: false },
+      { id: 's10', name: 'Low-Fat Paneer (400g)', qty: '1', price: 170, bought: false },
+      { id: 's11', name: 'Toned Milk / Curd (Weekly)', qty: '1', price: 280, bought: false },
+      { id: 's12', name: 'Amul High-Protein Chaas (Pack)', qty: '1', price: 150, bought: false },
+      { id: 's13', name: 'Peanuts Raw (500g)', qty: '1', price: 90, bought: false },
+      { id: 's14', name: 'Almonds / Walnuts (250g)', qty: '1', price: 210, bought: false },
+      { id: 's15', name: 'Chia / Flax Seeds (200g)', qty: '1', price: 95, bought: false },
+      { id: 's16', name: 'Bottle Gourd (Dudhi)', qty: '2', price: 60, bought: false },
+      { id: 's17', name: 'Spinach & Methi Leaves', qty: '3', price: 60, bought: false },
+      { id: 's18', name: 'Bhindi / Tindora / Gawar', qty: '1 kg', price: 90, bought: false },
+      { id: 's19', name: 'Tomatoes & Onions', qty: '2 kg', price: 100, bought: false },
+      { id: 's20', name: 'Cucumber & Carrots', qty: '1 kg', price: 60, bought: false },
+      { id: 's21', name: 'Seasonal Fruits (Guava/Papaya)', qty: '1.5 kg', price: 120, bought: false },
+      { id: 's22', name: 'Lemons, Ginger & Garlic', qty: '1', price: 60, bought: false },
+      { id: 's23', name: 'Makhana (200g)', qty: '1', price: 160, bought: false },
+      { id: 's24', name: 'Kala Chana / Rajma (500g)', qty: '1', price: 80, bought: false },
+      { id: 's25', name: 'Daliya / Broken Wheat (500g)', qty: '1', price: 50, bought: false },
+      { id: 's26', name: 'Cold-Pressed Groundnut Oil (1L)', qty: '1', price: 190, bought: false },
+      { id: 's27', name: 'Green Tea / Black Coffee', qty: '1', price: 140, bought: false },
+      { id: 's28', name: 'Amla / Kokum', qty: '1', price: 50, bought: false },
+      { id: 's29', name: 'Spices (Jeera, Ajwain, Haldi)', qty: '1', price: 80, bought: false },
+      { id: 's30', name: 'Tofu (200g)', qty: '1', price: 85, bought: false }
+    ];
+
+    const DEFAULT_PANTRY = [
+      { id: 'pt1', name: 'Soya Chunks', status: 'In Stock', reorderCost: 150 },
+      { id: 'pt2', name: 'Moong Dal', status: 'In Stock', reorderCost: 135 },
+      { id: 'pt3', name: 'Toor Dal', status: 'In Stock', reorderCost: 145 },
+      { id: 'pt4', name: 'Roasted Chana', status: 'In Stock', reorderCost: 85 },
+      { id: 'pt5', name: 'Besan', status: 'In Stock', reorderCost: 105 },
+      { id: 'pt6', name: 'Sattu Flour', status: 'In Stock', reorderCost: 90 },
+      { id: 'pt7', name: 'Rolled Oats', status: 'In Stock', reorderCost: 185 },
+      { id: 'pt8', name: 'Bajra Flour', status: 'In Stock', reorderCost: 65 },
+      { id: 'pt9', name: 'Jowar Flour', status: 'In Stock', reorderCost: 70 },
+      { id: 'pt10', name: 'Whole Wheat Atta', status: 'In Stock', reorderCost: 220 },
+      { id: 'pt11', name: 'Peanuts', status: 'In Stock', reorderCost: 90 },
+      { id: 'pt12', name: 'Almonds', status: 'In Stock', reorderCost: 210 },
+      { id: 'pt13', name: 'Chia Seeds', status: 'In Stock', reorderCost: 95 },
+      { id: 'pt14', name: 'Flax Seeds', status: 'In Stock', reorderCost: 75 },
+      { id: 'pt15', name: 'Rajma', status: 'In Stock', reorderCost: 85 },
+      { id: 'pt16', name: 'Kala Chana', status: 'In Stock', reorderCost: 80 },
+      { id: 'pt17', name: 'Daliya', status: 'In Stock', reorderCost: 50 },
+      { id: 'pt18', name: 'Makhana', status: 'In Stock', reorderCost: 160 },
+      { id: 'pt19', name: 'Groundnut Oil', status: 'In Stock', reorderCost: 190 },
+      { id: 'pt20', name: 'Jeera & Ajwain', status: 'In Stock', reorderCost: 70 },
+      { id: 'pt21', name: 'Turmeric & Hing', status: 'In Stock', reorderCost: 65 },
+      { id: 'pt22', name: 'Pink Salt', status: 'In Stock', reorderCost: 55 },
+      { id: 'pt23', name: 'Black Coffee / Green Tea', status: 'In Stock', reorderCost: 140 },
+      { id: 'pt24', name: 'Unsweetened Cocoa', status: 'In Stock', reorderCost: 120 },
+      { id: 'pt25', name: 'Whey / Plant Protein', status: 'In Stock', reorderCost: 1800 }
+    ];
+
+    const PROTEIN_COST_DB = [
+      { name: 'Soya Chunks', priceKg: 150, proPer100g: 52 },
+      { name: 'Roasted Chana', priceKg: 170, proPer100g: 21 },
+      { name: 'Sattu Flour', priceKg: 180, proPer100g: 21 },
+      { name: 'Peanuts (Raw)', priceKg: 180, proPer100g: 26 },
+      { name: 'Besan (Gram Flour)', priceKg: 105, proPer100g: 22 },
+      { name: 'Moong Dal', priceKg: 135, proPer100g: 24 },
+      { name: 'Masoor Dal', priceKg: 130, proPer100g: 25 },
+      { name: 'Chana Dal', priceKg: 105, proPer100g: 21 },
+      { name: 'Kala Chana', priceKg: 110, proPer100g: 20 },
+      { name: 'Rajma', priceKg: 160, proPer100g: 23 },
+      { name: 'Kabuli Chana', priceKg: 155, proPer100g: 19 },
+      { name: 'Toor Dal', priceKg: 150, proPer100g: 22 },
+      { name: 'Urad Dal', priceKg: 155, proPer100g: 24 },
+      { name: 'Moth Beans', priceKg: 145, proPer100g: 23 },
+      { name: 'Amul High-Protein Chaas (1L eq)', priceKg: 125, proPer100g: 7.5 },
+      { name: 'Tofu (Firm)', priceKg: 400, proPer100g: 17 },
+      { name: 'Low-Fat Paneer', priceKg: 420, proPer100g: 20 },
+      { name: 'Toned Milk (1L)', priceKg: 56, proPer100g: 3.2 },
+      { name: 'Curd / Dahi', priceKg: 75, proPer100g: 3.5 },
+      { name: 'Rolled Oats', priceKg: 185, proPer100g: 13 },
+      { name: 'Whole Wheat Atta', priceKg: 44, proPer100g: 12 },
+      { name: 'Bajra Flour', priceKg: 65, proPer100g: 11.6 },
+      { name: 'Whey Protein Concentrate', priceKg: 2100, proPer100g: 78 },
+      { name: 'Plant Protein Blend', priceKg: 1900, proPer100g: 75 },
+      { name: 'Pumpkin Seeds', priceKg: 650, proPer100g: 30 },
+      { name: 'Flax Seeds', priceKg: 250, proPer100g: 18 },
+      { name: 'Chia Seeds', priceKg: 480, proPer100g: 17 },
+      { name: 'Almonds', priceKg: 820, proPer100g: 21 },
+      { name: 'Greek Yogurt', priceKg: 450, proPer100g: 10 },
+      { name: 'Soya Milk (Unsweetened 1L)', priceKg: 120, proPer100g: 4.5 }
+    ];
+
+    const DEFAULT_SUPPLEMENTS = [
+      { id: 'sup1', name: 'Vitamin B12 (Methylcobalamin 1500mcg)', dose: '1 tab / day or 2x/wk', cost: 150, active: false, daysLeft: 30 },
+      { id: 'sup2', name: 'Vitamin D3 (60,000 IU)', dose: '1 cap / week (8 wks)', cost: 180, active: false, daysLeft: 30 },
+      { id: 'sup3', name: 'Algae Omega-3 (EPA/DHA Veg)', dose: '1-2 softgels / day', cost: 550, active: false, daysLeft: 30 },
+      { id: 'sup4', name: 'Magnesium Glycinate (300mg)', dose: '1 tab before bed', cost: 450, active: false, daysLeft: 30 },
+      { id: 'sup5', name: 'Creatine Monohydrate (3-5g)', dose: '3g daily post-workout', cost: 350, active: false, daysLeft: 30 },
+      { id: 'sup6', name: 'Whey / Plant Protein Powder', dose: '1 scoop as needed', cost: 1800, active: false, daysLeft: 30 },
+      { id: 'sup7', name: 'Electrolytes (Zero Sugar)', dose: 'During summer/workouts', cost: 250, active: false, daysLeft: 30 },
+      { id: 'sup8', name: 'Ashwagandha KSM-66', dose: '300mg at night', cost: 320, active: false, daysLeft: 30 },
+      { id: 'sup9', name: 'Iron + Vitamin C (If Low Ferritin)', dose: 'As per bloodwork', cost: 160, active: false, daysLeft: 30 },
+      { id: 'sup10', name: 'Zinc + Vitamin C', dose: 'Immunity support', cost: 120, active: false, daysLeft: 30 },
+      { id: 'sup11', name: 'Probiotic / Prebiotic Fiber', dose: 'Gut health support', cost: 300, active: false, daysLeft: 30 },
+      { id: 'sup12', name: 'Psyllium Husk (Isabgol)', dose: '1 tsp with water', cost: 110, active: false, daysLeft: 30 },
+      { id: 'sup13', name: 'Apple Cider Vinegar (With Mother)', dose: '1 tsp diluted', cost: 220, active: false, daysLeft: 30 },
+      { id: 'sup14', name: 'Calcium Citrate Malate', dose: 'If low dairy intake', cost: 190, active: false, daysLeft: 30 },
+      { id: 'sup15', name: 'Triphala Churna', dose: '1/2 tsp warm water', cost: 90, active: false, daysLeft: 30 }
+    ];
+
+    const SUNDAY_PREP_TASKS = [
+      'Soak & sprout 250g whole Moong & Moth beans',
+      'Wash, chop & store Lauki, Bhindi, Spinach, and Salad veggies',
+      'Dry-roast 250g Chana & Peanuts for grab-and-go snacks',
+      'Prepare green Mint-Coriander chutney (zero oil)',
+      'Set fresh low-fat Curd / Dahi for the week',
+      'Portion Soya Chunks & Oats into daily jars'
+    ];
+
+    /*************************************************************************
+     * 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE (CLEAN INITIAL STATE)
+     *************************************************************************/
+    const STORAGE_KEY = 'vegHealthOS_Pro_v7_State';
+
+    function getDefaultState() {
+      return {
+        profile: {
+          setupDone: false,
+          name: 'User',
+          gender: 'male',
+          age: 28,
+          height: 172,
+          startWeight: 78,
+          targetWeight: 68,
+          activity: 1.375,
+          goal: 'fat_loss'
+        },
+        workoutAlarm: { start: '07:00', end: '07:45', enabled: false },
+        journeyWhy: '',
+        milestones: [], // { id, date, title, type }
+        remarks: [], // { id, date, mood, text, actionItem, done }
+        dailyLogs: [], // { date, weight, waist, water, sleep, steps, walkKm }
+        calorieLogs: [], // { date, kcal, protein, fiber, sugar, salt }
+        workoutLogs: [], // { date, type, duration, completed }
+        homeWorkoutMode: 'bw', // 'bw' | 'db'
+        gymWeights: {}, // { g1: 40, ... }
+        strengthLogs: {}, // { sb1: '15 reps', ... }
+        shoppingList: JSON.parse(JSON.stringify(DEFAULT_SHOPPING)),
+        pantryList: JSON.parse(JSON.stringify(DEFAULT_PANTRY)),
+        sundayPrep: {}, // { idx: bool }
+        monthlyBudgetTarget: 3500,
+        budgetLogs: [], // { id, date, weekLabel, amount, note }
+        measurements: [], // { date, chest, waist, hips, arms, thighs }
+        labResults: {
+          hba1c: '', b12: '', vitD: '', ferritin: '', ldl: '', hdl: '', tsh: '', rhr: ''
+        },
+        supplements: JSON.parse(JSON.stringify(DEFAULT_SUPPLEMENTS))
+      };
+    }
+
+    let state = loadState();
+    let activeHub = 'dashboard';
+    let activeSubTab = {
+      dashboard: 'overview',
+      diet: 'builder',
+      workouts: 'home',
+      budget: 'shopping',
+      labs: 'calculators'
+    };
+
+    // UI transient state
+    let selectedPreset = 'p1';
+    let mealBuilderSlots = { ...FULL_DAY_PRESETS[0].slots };
+    let recipeSearch = '';
+    let recipeCat = 'All';
+    let foodSearch = '';
+    let libSearch = '';
+    let libCat = 'All';
+    let proteinSortBy = 'per10g';
+    let activeCharts = {};
+
+    // Workout Timer State
+    let workoutTimerSec = 0;
+    let workoutTimerInterval = null;
+    let restTimerSec = 0;
+    let restTimerInterval = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        return { ...getDefaultState(), ...parsed };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateHeaderAndBadges();
+      } catch (e) {
+        showToast('Storage quota warning. Export JSON backup.', 'amber');
+      }
+    }
+
+    function todayISO() {
+      const d = new Date();
+      return d.toISOString().split('T')[0];
+    }
+
+    /*************************************************************************
+     * 3. CORE HEALTH CALCULATIONS & ANALYTICS ENGINE
+     *************************************************************************/
+    function calcMetrics() {
+      const p = state.profile;
+      const sortedLogs = [...state.dailyLogs].filter(l => l.weight > 0).sort((a, b) => a.date.localeCompare(b.date));
+      const currentWeight = sortedLogs.length ? Number(sortedLogs[sortedLogs.length - 1].weight) : Number(p.startWeight);
+      const totalLost = Number((p.startWeight - currentWeight).toFixed(1));
+      const heightM = p.height / 100;
+      const bmi = Number((currentWeight / (heightM * heightM)).toFixed(1));
+
+      // Mifflin-St Jeor BMR
+      let bmr = (10 * currentWeight) + (6.25 * p.height) - (5 * p.age) + (p.gender === 'male' ? 5 : -161);
+      bmr = Math.round(bmr);
+      const tdee = Math.round(bmr * Number(p.activity));
+
+      let targetKcal = tdee;
+      if (p.goal === 'fat_loss') targetKcal = Math.max(1200, tdee - 500);
+      if (p.goal === 'lean_gain') targetKcal = tdee + 250;
+
+      const targetProtein = Math.round(currentWeight * 1.4); // 1.4g/kg veg athletic target
+
+      // Averages from calorieLogs
+      const avgKcal = state.calorieLogs.length ? Math.round(state.calorieLogs.reduce((s, c) => s + Number(c.kcal || 0), 0) / state.calorieLogs.length) : 0;
+      const avgPro = state.calorieLogs.length ? Math.round(state.calorieLogs.reduce((s, c) => s + Number(c.protein || 0), 0) / state.calorieLogs.length) : 0;
+
+      // Habit adherence & 5/5 streak
+      let bestStreak = 0, currStreak = 0, totalPillarsHit = 0, totalPossible = 0;
+      const logsByDate = {};
+      state.dailyLogs.forEach(l => { logsByDate[l.date] = l; });
+      const calByDate = {};
+      state.calorieLogs.forEach(c => { calByDate[c.date] = c; });
+      const woByDate = {};
+      state.workoutLogs.forEach(w => { if (w.completed) woByDate[w.date] = true; });
+
+      const allDates = Array.from(new Set([...Object.keys(logsByDate), ...Object.keys(calByDate), ...Object.keys(woByDate)])).sort();
+      allDates.forEach(d => {
+        const dl = logsByDate[d] || {};
+        const cl = calByDate[d] || {};
+        let score = 0;
+        if (Number(dl.water) >= 3) score++;
+        if (Number(dl.sleep) >= 7.5) score++;
+        if (Number(dl.steps) >= 8500) score++;
+        if (cl.kcal && Number(cl.kcal) <= targetKcal + 150) score++;
+        if (woByDate[d]) score++;
+        totalPillarsHit += score;
+        totalPossible += 5;
+        if (score === 5) {
+          currStreak++;
+          if (currStreak > bestStreak) bestStreak = currStreak;
+        } else {
+          currStreak = 0;
+        }
+      });
+
+      const adherencePct = totalPossible > 0 ? Math.round((totalPillarsHit / totalPossible) * 100) : 0;
+      const healthScore = totalPossible > 0 ? Math.min(100, Math.round(adherencePct * 0.7 + (state.workoutLogs.length > 0 ? 15 : 0) + (avgPro >= targetProtein * 0.8 ? 15 : 0))) : 0;
+
+      // Monthly grocery spend
+      const thisMonth = todayISO().slice(0, 7);
+      const monthlySpend = state.budgetLogs.filter(b => b.date.startsWith(thisMonth)).reduce((s, b) => s + Number(b.amount || 0), 0);
+
+      // Weight loss progress %
+      const totalToLose = Math.abs(p.startWeight - p.targetWeight);
+      let weightProgressPct = 0;
+      if (totalToLose > 0) {
+        const achieved = p.startWeight > p.targetWeight ? (p.startWeight - currentWeight) : (currentWeight - p.startWeight);
+        weightProgressPct = Math.max(0, Math.min(100, Math.round((achieved / totalToLose) * 100)));
+      }
+
+      return {
+        currentWeight, totalLost, bmi, bmr, tdee, targetKcal, targetProtein,
+        avgKcal, avgPro, adherencePct, bestStreak, healthScore, monthlySpend, weightProgressPct
+      };
+    }
+
+    function getAutoReminders() {
+      const t = todayISO();
+      const alerts = [];
+      const todayHabit = state.dailyLogs.find(l => l.date === t);
+      const todayCal = state.calorieLogs.find(c => c.date === t);
+      const todayWo = state.workoutLogs.find(w => w.date === t && w.completed);
+
+      if (!todayHabit || !todayHabit.weight) alerts.push({ type: 'log', text: 'Morning Weight not logged today', hub: 'labs', sub: 'habits' });
+      if (!todayCal) alerts.push({ type: 'log', text: 'Calories & Protein not logged today', hub: 'diet', sub: 'tracker' });
+      if (!todayHabit || (!todayHabit.water && !todayHabit.steps)) alerts.push({ type: 'log', text: 'Water, Sleep & Steps pending for today', hub: 'labs', sub: 'habits' });
+      if (!todayWo) alerts.push({ type: 'log', text: 'Today’s Workout not marked complete yet', hub: 'workouts', sub: 'home' });
+
+      const lowPantry = state.pantryList.filter(p => p.status === 'Low' || p.status === 'Out');
+      if (lowPantry.length > 0) {
+        alerts.push({ type: 'pantry', text: `${lowPantry.length} Pantry item(s) Low/Out of stock`, hub: 'budget', sub: 'pantry' });
+      }
+
+      const lowSupps = state.supplements.filter(s => s.active && Number(s.daysLeft) <= 5);
+      if (lowSupps.length > 0) {
+        alerts.push({ type: 'supp', text: `${lowSupps.length} Supplement(s) need refill soon`, hub: 'labs', sub: 'supplements' });
+      }
+      return alerts;
+    }
+
+    /*************************************************************************
+     * 4. NAVIGATION, DRAWER, MODALS & TOASTS
+     *************************************************************************/
+    const HUB_META = {
+      dashboard: {
+        label: 'Dashboard',
+        subs: [
+          { id: 'overview', label: 'Overview & Reminders' },
+          { id: 'journey', label: 'My Journey & Milestones' },
+          { id: 'remarks', label: 'Remarks & Journal' }
+        ]
+      },
+      diet: {
+        label: 'Diet & Nutrition',
+        subs: [
+          { id: 'builder', label: 'Meal Builder' },
+          { id: 'menus', label: 'Gujarati & All-India' },
+          { id: 'recipes', label: '40+ Recipes & Swaps' },
+          { id: 'drinks', label: '25 Drinks & Smoothies' },
+          { id: 'fooddb', label: 'Food DB' },
+          { id: 'tracker', label: 'Calorie & Gut Log' },
+          { id: 'festival', label: 'Festival & Travel' }
+        ]
+      },
+      workouts: {
+        label: 'Fitness & Training',
+        subs: [
+          { id: 'home', label: 'Home Workout' },
+          { id: 'gym', label: 'Gym PPL (36 Ex)' },
+          { id: 'library', label: 'Library & Circuits' },
+          { id: 'estimator', label: 'MET, Strength & Mobility' },
+          { id: 'badges', label: '20 Achievements' }
+        ]
+      },
+      budget: {
+        label: 'Budget & Pantry OS',
+        subs: [
+          { id: 'shopping', label: 'Shopping Calc' },
+          { id: 'pantry', label: 'Meal Prep & Pantry' },
+          { id: 'monthly', label: 'Monthly Budget' },
+          { id: 'proteincost', label: 'Protein Cost Rank' }
+        ]
+      },
+      labs: {
+        label: 'Labs & Habits',
+        subs: [
+          { id: 'calculators', label: 'Calculators & Sim' },
+          { id: 'habits', label: 'Daily Habits & Log' },
+          { id: 'clinical', label: 'Measurements & Lab' },
+          { id: 'supplements', label: 'Supplements' }
+        ]
+      }
+    };
+
+    function switchHub(hub, subTab = null) {
+      activeHub = hub;
+      if (subTab) activeSubTab[hub] = subTab;
+      renderApp();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSubTab(subId) {
+      activeSubTab[activeHub] = subId;
+      renderApp();
+    }
+
+    function openDrawer() {
+      const content = document.getElementById('drawerNavContent');
+      content.innerHTML = Object.entries(HUB_META).map(([hubKey, meta]) => `
+        <div class="space-y-1">
+          <div class="px-2 text-[11px] font-bold uppercase tracking-wider text-emerald-700">${meta.label}</div>
+          ${meta.subs.map(s => `
+            <button onclick="switchHub('${hubKey}', '${s.id}'); closeDrawer();" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between ${activeHub === hubKey && activeSubTab[hubKey] === s.id ? 'bg-emerald-50 text-emerald-800 font-bold' : 'text-slate-700 hover:bg-slate-50'}">
+              <span>${s.label}</span>
+              <i class="ph ph-caret-right text-slate-400"></i>
+            </button>
+          `).join('')}
+        </div>
+      `).join('');
+      document.getElementById('modulesDrawer').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('modulesDrawer').classList.add('hidden');
+    }
+
+    function scrollToReminders() {
+      if (activeHub !== 'dashboard' || activeSubTab.dashboard !== 'overview') {
+        switchHub('dashboard', 'overview');
+      }
+      setTimeout(() => {
+        const el = document.getElementById('autoReminderBanner');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+
+    function openProfileModal() {
+      const p = state.profile;
+      document.getElementById('profName').value = p.name;
+      document.getElementById('profGender').value = p.gender;
+      document.getElementById('profAge').value = p.age;
+      document.getElementById('profHeight').value = p.height;
+      document.getElementById('profStartWeight').value = p.startWeight;
+      document.getElementById('profTargetWeight').value = p.targetWeight;
+      document.getElementById('profActivity').value = p.activity;
+      document.getElementById('profGoal').value = p.goal;
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      document.getElementById('profileModal').classList.add('hidden');
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      state.profile = {
+        setupDone: true,
+        name: document.getElementById('profName').value.trim() || 'User',
+        gender: document.getElementById('profGender').value,
+        age: Number(document.getElementById('profAge').value),
+        height: Number(document.getElementById('profHeight').value),
+        startWeight: Number(document.getElementById('profStartWeight').value),
+        targetWeight: Number(document.getElementById('profTargetWeight').value),
+        activity: Number(document.getElementById('profActivity').value),
+        goal: document.getElementById('profGoal').value
+      };
+      saveState();
+      closeProfileModal();
+      renderApp();
+      showToast('Profile saved! Targets updated.', 'emerald');
+    }
+
+    function openSettingsModal() {
+      document.getElementById('resetConfirmArea').innerHTML = `<button onclick="showResetConfirm()" class="w-full py-2 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-semibold hover:bg-rose-100">Reset Workspace</button>`;
+      document.getElementById('settingsModal').classList.remove('hidden');
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.add('hidden');
+    }
+
+    function showResetConfirm() {
+      document.getElementById('resetConfirmArea').innerHTML = `
+        <div class="flex gap-2">
+          <button onclick="openSettingsModal()" class="flex-1 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-semibold">Cancel</button>
+          <button onclick="resetAllData()" class="flex-1 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold">Yes, Clear All</button>
+        </div>
+      `;
+    }
+
+    function resetAllData() {
+      state = getDefaultState();
+      saveState();
+      closeSettingsModal();
+      renderApp();
+      showToast('Workspace reset to clean slate.', 'emerald');
+    }
+
+    function exportJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+      const dl = document.createElement('a');
+      dl.setAttribute('href', dataStr);
+      dl.setAttribute('download', `VegHealthOS_Backup_${todayISO()}.json`);
+      document.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+      showToast('JSON Backup downloaded!', 'emerald');
+    }
+
+    function importJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (imported && imported.profile) {
+            state = { ...getDefaultState(), ...imported };
+            saveState();
+            closeSettingsModal();
+            renderApp();
+            showToast('Backup restored successfully!', 'emerald');
+          } else {
+            showToast('Invalid backup file format.', 'amber');
+          }
+        } catch (err) {
+          showToast('Error reading JSON file.', 'amber');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function showToast(msg, tone = 'emerald') {
+      const container = document.getElementById('toastContainer');
+      const id = 't_' + Date.now();
+      const colors = tone === 'amber'
+        ? 'bg-amber-50 border-amber-200 text-amber-900'
+        : 'bg-emerald-50 border-emerald-200 text-emerald-900';
+      const div = document.createElement('div');
+      div.id = id;
+      div.className = `pointer-events-auto px-4 py-2.5 rounded-2xl border shadow-lg text-xs font-semibold flex items-center gap-2 ${colors}`;
+      div.innerHTML = `<i class="ph-fill ${tone === 'amber' ? 'ph-warning-circle text-amber-600' : 'ph-check-circle text-emerald-600'} text-base"></i><span>${msg}</span>`;
+      container.appendChild(div);
+      setTimeout(() => { div.remove(); }, 3200);
+    }
+
+    function updateHeaderAndBadges() {
+      const alerts = getAutoReminders();
+      const badge = document.getElementById('reminderBellBadge');
+      if (alerts.length > 0) {
+        badge.textContent = alerts.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      document.getElementById('headerSubtitle').textContent = state.profile.setupDone
+        ? `${state.profile.name} • ${state.profile.goal.replace('_', ' ').toUpperCase()}`
+        : 'Setup Profile to Personalize';
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.hub === activeHub;
+        btn.className = `nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition ${isActive ? 'bg-emerald-50 text-emerald-700' : 'text-slate-500 hover:text-slate-800'}`;
+      });
+    }
+
+    /*************************************************************************
+     * 5. MASTER RENDERER
+     *************************************************************************/
+    function renderSubTabs() {
+      const subs = HUB_META[activeHub].subs;
+      const current = activeSubTab[activeHub];
+      return `
+        <div class="subtab-scroll flex items-center gap-2 overflow-x-auto pb-1">
+          ${subs.map(s => `
+            <button onclick="switchSubTab('${s.id}')" class="whitespace-nowrap px-3.5 py-2 rounded-xl text-xs font-semibold transition border ${current === s.id ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-emerald-50 hover:text-emerald-700'}">
+              ${s.label}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function destroyCharts() {
+      Object.values(activeCharts).forEach(ch => { if (ch && ch.destroy) ch.destroy(); });
+      activeCharts = {};
+    }
+
+    function renderApp() {
+      destroyCharts();
+      updateHeaderAndBadges();
+      const main = document.getElementById('mainContent');
+      const sub = activeSubTab[activeHub];
+      let html = renderSubTabs();
+
+      if (activeHub === 'dashboard') {
+        if (sub === 'overview') html += renderDashboardOverview();
+        else if (sub === 'journey') html += renderDashboardJourney();
+        else html += renderDashboardRemarks();
+      } else if (activeHub === 'diet') {
+        if (sub === 'builder') html += renderDietBuilder();
+        else if (sub === 'menus') html += renderDietMenus();
+        else if (sub === 'recipes') html += renderDietRecipes();
+        else if (sub === 'drinks') html += renderDietDrinks();
+        else if (sub === 'fooddb') html += renderDietFoodDB();
+        else if (sub === 'tracker') html += renderDietTracker();
+        else html += renderDietFestival();
+      } else if (activeHub === 'workouts') {
+        if (sub === 'home') html += renderWorkoutsHome();
+        else if (sub === 'gym') html += renderWorkoutsGym();
+        else if (sub === 'library') html += renderWorkoutsLibrary();
+        else if (sub === 'estimator') html += renderWorkoutsEstimator();
+        else html += renderWorkoutsBadges();
+      } else if (activeHub === 'budget') {
+        if (sub === 'shopping') html += renderBudgetShopping();
+        else if (sub === 'pantry') html += renderBudgetPantry();
+        else if (sub === 'monthly') html += renderBudgetMonthly();
+        else html += renderBudgetProteinCost();
+      } else if (activeHub === 'labs') {
+        if (sub === 'calculators') html += renderLabsCalculators();
+        else if (sub === 'habits') html += renderLabsHabits();
+        else if (sub === 'clinical') html += renderLabsClinical();
+        else html += renderLabsSupplements();
+      }
+
+      main.innerHTML = html;
+
+      // Post-render Chart.js hooks
+      if (activeHub === 'dashboard' && sub === 'overview') initDashboardCharts();
+      if (activeHub === 'labs' && sub === 'habits') initHabitChart();
+    }
+
+    /*************************************************************************
+     * 6. HUB 1: DASHBOARD & EXECUTIVE HUB
+     *************************************************************************/
+    function renderDashboardOverview() {
+      const m = calcMetrics();
+      const alerts = getAutoReminders();
+      const p = state.profile;
+
+      return `
+        ${!p.setupDone ? `
+          <div class="aero-card p-4 bg-gradient-to-r from-emerald-50 to-teal-50 border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-slate-900 text-base">Welcome to Lifetime Veg Health OS PRO</h2>
+              <p class="text-xs text-slate-600 mt-0.5">Your workspace starts clean. Set up your baseline profile to unlock personalized BMR, TDEE, and daily targets.</p>
+            </div>
+            <button onclick="openProfileModal()" class="btn-primary px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap">Setup Profile Now</button>
+          </div>
+        ` : ''}
+
+        <!-- Auto-Reminder & Missed Tasks Banner -->
+        <div id="autoReminderBanner" class="aero-card p-4 border-amber-200 bg-gradient-to-r from-amber-50/80 to-white">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                <i class="ph-fill ph-bell-ringing text-lg"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-sm text-slate-900">Smart Auto-Reminders (${todayISO()})</h3>
+                <p class="text-[11px] text-slate-500">${alerts.length === 0 ? 'All caught up for today! Great consistency.' : `${alerts.length} pending item(s) detected in your logs.`}</p>
+              </div>
+            </div>
+            <!-- Workout Alarm Setter -->
+            <div class="flex flex-wrap items-center gap-2 bg-white px-3 py-1.5 rounded-xl border border-slate-200">
+              <span class="text-[11px] font-semibold text-slate-600"><i class="ph ph-alarm text-emerald-600"></i> Workout:</span>
+              <input type="time" value="${state.workoutAlarm.start}" onchange="updateAlarm('start', this.value)" class="text-xs font-semibold text-slate-800 bg-transparent outline-none" />
+              <span class="text-xs text-slate-400">to</span>
+              <input type="time" value="${state.workoutAlarm.end}" onchange="updateAlarm('end', this.value)" class="text-xs font-semibold text-slate-800 bg-transparent outline-none" />
+              <button onclick="toggleAlarm()" class="px-2 py-1 rounded-lg text-[10px] font-bold ${state.workoutAlarm.enabled ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">
+                ${state.workoutAlarm.enabled ? 'ON' : 'OFF'}
+              </button>
+            </div>
+          </div>
+
+          ${alerts.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+              ${alerts.map(a => `
+                <button onclick="switchHub('${a.hub}', '${a.sub}')" class="text-left px-3 py-2 rounded-xl bg-white border border-amber-100 hover:border-amber-300 flex items-center justify-between gap-2 transition">
+                  <span class="text-xs font-medium text-slate-700">${a.text}</span>
+                  <span class="text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-lg">Fix →</span>
+                </button>
+              `).join('')}
+            </div>
+          ` : `
+            <div class="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-100 text-xs font-semibold text-emerald-800">
+              🎉 Zero missed tasks today! Keep your streak alive.
+            </div>
+          `}
+        </div>
+
+        <!-- Live KPI Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="aero-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Current Weight</p>
+            <p class="font-display font-extrabold text-xl text-slate-900 mt-1">${m.currentWeight} <span class="text-xs font-semibold text-slate-400">kg</span></p>
+            <p class="text-[11px] text-emerald-700 font-semibold mt-0.5">Start: ${p.startWeight} | Goal: ${p.targetWeight}</p>
+          </div>
+          <div class="aero-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Total Lost</p>
+            <p class="font-display font-extrabold text-xl ${m.totalLost >= 0 ? 'text-emerald-600' : 'text-amber-600'} mt-1">${m.totalLost > 0 ? '-' : ''}${Math.abs(m.totalLost)} <span class="text-xs font-semibold">kg</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">BMI: <strong class="text-slate-700">${m.bmi}</strong></p>
+          </div>
+          <div class="aero-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Health Score</p>
+            <p class="font-display font-extrabold text-xl text-teal-600 mt-1">${m.healthScore}<span class="text-xs text-slate-400">/100</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Adherence: <strong>${m.adherencePct}%</strong></p>
+          </div>
+          <div class="aero-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Target Kcal / Pro</p>
+            <p class="font-display font-extrabold text-lg text-slate-900 mt-1">${m.targetKcal} <span class="text-xs font-semibold text-emerald-600">/ ${m.targetProtein}g</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">BMR ${m.bmr} • TDEE ${m.tdee}</p>
+          </div>
+          <div class="aero-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Avg Daily Intake</p>
+            <p class="font-display font-extrabold text-lg text-slate-900 mt-1">${m.avgKcal || '—'} <span class="text-xs font-semibold text-teal-600">/ ${m.avgPro || '—'}g</span></p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Best 5/5 Streak: <strong>${m.bestStreak}d</strong></p>
+          </div>
+          <div class="aero-card p-3.5">
+            <p class="text-[11px] font-semibold text-slate-500">Month Grocery</p>
+            <p class="font-display font-extrabold text-xl text-amber-600 mt-1">₹${m.monthlySpend}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">Budget: ₹${state.monthlyBudgetTarget}</p>
+          </div>
+        </div>
+
+        <!-- Visual Progress Bars -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="aero-card p-4">
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700">Weight Goal Progress</span>
+              <span class="text-emerald-700">${m.weightProgressPct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 rounded-full transition-all" style="width:${m.weightProgressPct}%"></div>
+            </div>
+          </div>
+          <div class="aero-card p-4">
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span class="text-slate-700">Plan Adherence Rate</span>
+              <span class="text-teal-700">${m.adherencePct}%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-teal-500 to-amber-500 rounded-full transition-all" style="width:${m.adherencePct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="aero-card p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-sm text-slate-900">Weight Trend (kg)</h3>
+              <button onclick="switchHub('labs', 'habits')" class="text-xs font-semibold text-emerald-700 hover:underline">+ Log Weight</button>
+            </div>
+            <div class="h-56 relative">
+              <canvas id="weightTrendChart"></canvas>
+            </div>
+          </div>
+          <div class="aero-card p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="font-display font-bold text-sm text-slate-900">Calories vs Target</h3>
+              <button onclick="switchHub('diet', 'tracker')" class="text-xs font-semibold text-emerald-700 hover:underline">+ Log Calories</button>
+            </div>
+            <div class="h-56 relative">
+              <canvas id="calorieTrendChart"></canvas>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initDashboardCharts() {
+      const m = calcMetrics();
+      const wLogs = [...state.dailyLogs].filter(l => l.weight > 0).sort((a, b) => a.date.localeCompare(b.date)).slice(-14);
+      const wCtx = document.getElementById('weightTrendChart');
+      if (wCtx) {
+        activeCharts.weight = new Chart(wCtx, {
+          type: 'line',
+          data: {
+            labels: wLogs.length ? wLogs.map(l => l.date.slice(5)) : ['Baseline'],
+            datasets: [
+              {
+                label: 'Weight (kg)',
+                data: wLogs.length ? wLogs.map(l => l.weight) : [state.profile.startWeight],
+                borderColor: '#059669',
+                backgroundColor: 'rgba(5, 150, 105, 0.12)',
+                fill: true,
+                tension: 0.35,
+                pointRadius: 4
+              },
+              {
+                label: 'Target (kg)',
+                data: (wLogs.length ? wLogs : [1]).map(() => state.profile.targetWeight),
+                borderColor: '#D97706',
+                borderDash: [5, 5],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 10, font: { size: 11 } } } } }
+        });
+      }
+
+      const cLogs = [...state.calorieLogs].sort((a, b) => a.date.localeCompare(b.date)).slice(-10);
+      const cCtx = document.getElementById('calorieTrendChart');
+      if (cCtx) {
+        activeCharts.cal = new Chart(cCtx, {
+          type: 'bar',
+          data: {
+            labels: cLogs.length ? cLogs.map(c => c.date.slice(5)) : ['No Logs Yet'],
+            datasets: [
+              {
+                label: 'Logged Kcal',
+                data: cLogs.length ? cLogs.map(c => c.kcal) : [0],
+                backgroundColor: '#0D9488',
+                borderRadius: 6
+              },
+              {
+                label: 'Target Kcal',
+                type: 'line',
+                data: (cLogs.length ? cLogs : [1]).map(() => m.targetKcal),
+                borderColor: '#D97706',
+                borderDash: [4, 4],
+                pointRadius: 0
+              }
+            ]
+          },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 10, font: { size: 11 } } } } }
+        });
+      }
+    }
+
+    function updateAlarm(field, val) {
+      state.workoutAlarm[field] = val;
+      saveState();
+      showToast('Workout alarm time updated.', 'emerald');
+    }
+
+    function toggleAlarm() {
+      state.workoutAlarm.enabled = !state.workoutAlarm.enabled;
+      if (state.workoutAlarm.enabled && 'Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+      }
+      saveState();
+      renderApp();
+      showToast(state.workoutAlarm.enabled ? 'Workout alarm enabled!' : 'Workout alarm paused.', 'emerald');
+    }
+
+    function renderDashboardJourney() {
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">My Personal "Why"</h3>
+            <p class="text-xs text-slate-500">Write the deeper reason behind your lifetime vegetarian health transformation.</p>
+            <textarea id="journeyWhyInput" rows="5" class="input-aero" placeholder="e.g., To have boundless energy for my family, reverse sluggishness, and stay strong into my 60s...">${state.journeyWhy || ''}</textarea>
+            <button onclick="saveJourneyWhy()" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Save My Why</button>
+          </div>
+
+          <div class="aero-card p-5 space-y-4">
+            <h3 class="font-display font-bold text-base text-slate-900">Milestones & Non-Scale Victories (NSV)</h3>
+            <form onsubmit="addMilestone(event)" class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="msTitle" class="input-aero flex-1" placeholder="e.g., Belt down 1 notch, 10k steps easy..." required />
+              <select id="msType" class="input-aero sm:w-36">
+                <option value="NSV">Non-Scale Victory</option>
+                <option value="Weight">Weight Milestone</option>
+                <option value="Strength">Strength PR</option>
+              </select>
+              <button type="submit" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap">+ Add</button>
+            </form>
+            <div class="space-y-2 max-h-72 overflow-y-auto">
+              ${state.milestones.length === 0 ? `<p class="text-xs text-slate-400 text-center py-6">No milestones logged yet. Add your first victory!</p>` :
+                state.milestones.map(m => `
+                  <div class="p-3 rounded-xl bg-white border border-slate-100 flex items-center justify-between gap-2">
+                    <div>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">${m.type}</span>
+                      <span class="text-[11px] text-slate-400 ml-1">${m.date}</span>
+                      <p class="text-xs font-semibold text-slate-800 mt-1">${m.title}</p>
+                    </div>
+                    <button onclick="deleteMilestone('${m.id}')" class="text-slate-400 hover:text-rose-500 p-1"><i class="ph ph-trash"></i></button>
+                  </div>
+                `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveJourneyWhy() {
+      state.journeyWhy = document.getElementById('journeyWhyInput').value;
+      saveState();
+      showToast('Personal "Why" saved!', 'emerald');
+    }
+
+    function addMilestone(e) {
+      e.preventDefault();
+      state.milestones.unshift({
+        id: 'ms_' + Date.now(),
+        date: todayISO(),
+        title: document.getElementById('msTitle').value.trim(),
+        type: document.getElementById('msType').value
+      });
+      saveState();
+      renderApp();
+      showToast('Milestone recorded!', 'emerald');
+    }
+
+    function deleteMilestone(id) {
+      state.milestones = state.milestones.filter(m => m.id !== id);
+      saveState();
+      renderApp();
+    }
+
+    function renderDashboardRemarks() {
+      return `
+        <div class="aero-card p-5 space-y-4">
+          <h3 class="font-display font-bold text-base text-slate-900">Daily Remarks, Mood & Action Items</h3>
+          <form onsubmit="addRemark(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Mood / Energy</label>
+              <select id="remMood" class="input-aero">
+                <option value="⚡ Energized">⚡ Energized</option>
+                <option value="😊 Calm & Focused">😊 Calm & Focused</option>
+                <option value="😐 Neutral">😐 Neutral</option>
+                <option value="😴 Tired / Low Sleep">😴 Tired / Low Sleep</option>
+                <option value="😣 Stressed / Cravings">😣 Stressed / Cravings</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Open Action Item (Optional)</label>
+              <input type="text" id="remAction" class="input-aero" placeholder="e.g., Prep sprouts tonight" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Daily Reflection / Challenges</label>
+              <textarea id="remText" rows="2" class="input-aero" placeholder="What went well today? Any triggers?" required></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Save Journal Entry</button>
+            </div>
+          </form>
+
+          <div class="space-y-2.5 pt-2">
+            ${state.remarks.length === 0 ? `<p class="text-xs text-slate-400 text-center py-6">Your journal is clean. Log today's reflection above.</p>` :
+              state.remarks.map(r => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-100 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-emerald-700">${r.mood} <span class="text-slate-400 font-normal ml-1">• ${r.date}</span></span>
+                    <button onclick="deleteRemark('${r.id}')" class="text-slate-400 hover:text-rose-500"><i class="ph ph-trash"></i></button>
+                  </div>
+                  <p class="text-xs text-slate-700">${r.text}</p>
+                  ${r.actionItem ? `
+                    <label class="flex items-center gap-2 pt-1 cursor-pointer">
+                      <input type="checkbox" ${r.done ? 'checked' : ''} onchange="toggleRemarkAction('${r.id}')" class="accent-emerald-600 w-4 h-4 rounded" />
+                      <span class="text-xs ${r.done ? 'line-through text-slate-400' : 'font-semibold text-amber-700'}">Action: ${r.actionItem}</span>
+                    </label>
+                  ` : ''}
+                </div>
+              `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function addRemark(e) {
+      e.preventDefault();
+      state.remarks.unshift({
+        id: 'rem_' + Date.now(),
+        date: todayISO(),
+        mood: document.getElementById('remMood').value,
+        text: document.getElementById('remText').value.trim(),
+        actionItem: document.getElementById('remAction').value.trim(),
+        done: false
+      });
+      saveState();
+      renderApp();
+      showToast('Journal entry saved!', 'emerald');
+    }
+
+    function toggleRemarkAction(id) {
+      const r = state.remarks.find(x => x.id === id);
+      if (r) { r.done = !r.done; saveState(); renderApp(); }
+    }
+
+    function deleteRemark(id) {
+      state.remarks = state.remarks.filter(x => x.id !== id);
+      saveState();
+      renderApp();
+    }
+
+    /*************************************************************************
+     * 7. HUB 2: DIET & NUTRITION HUB
+     *************************************************************************/
+    function renderDietBuilder() {
+      const m = calcMetrics();
+      const slotLabels = [
+        { key: 'earlyMorning', label: '1. Early Morning' },
+        { key: 'breakfast', label: '2. Breakfast' },
+        { key: 'midMorning', label: '3. Mid-Morning' },
+        { key: 'lunch', label: '4. Lunch' },
+        { key: 'eveningSnack', label: '5. Evening Snack' },
+        { key: 'dinner', label: '6. Dinner' }
+      ];
+
+      let totKcal = 0, totPro = 0, totFiber = 0, totCost = 0;
+      slotLabels.forEach(s => {
+        const item = MEAL_SLOTS[s.key].find(i => i.id === mealBuilderSlots[s.key]) || MEAL_SLOTS[s.key][0];
+        totKcal += item.kcal; totPro += item.protein; totFiber += item.fiber; totCost += item.cost;
+      });
+
+      return `
+        <div class="aero-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">Interactive Vegetarian Meal Builder</h2>
+              <p class="text-xs text-slate-500">Switch between 12 full-day presets or customize each distinct meal slot.</p>
+            </div>
+            <select onchange="applyMealPreset(this.value)" class="input-aero sm:w-64 font-semibold text-emerald-800 bg-emerald-50 border-emerald-200">
+              ${FULL_DAY_PRESETS.map(p => `<option value="${p.id}" ${selectedPreset === p.id ? 'selected' : ''}>${p.name}</option>`).join('')}
+            </select>
+          </div>
+
+          <!-- 6 Distinct Meal Slot Dropdowns -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            ${slotLabels.map(s => {
+              const items = MEAL_SLOTS[s.key];
+              const current = items.find(i => i.id === mealBuilderSlots[s.key]) || items[0];
+              return `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-200 space-y-2">
+                  <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-emerald-700">${s.label}</span>
+                    <span class="text-[11px] font-semibold text-slate-500">${current.kcal} kcal • ${current.protein}g P • ₹${current.cost}</span>
+                  </div>
+                  <select onchange="updateMealSlot('${s.key}', this.value)" class="input-aero text-xs">
+                    ${items.map(i => `<option value="${i.id}" ${i.id === current.id ? 'selected' : ''}>${i.name} (${i.kcal} kcal, ${i.protein}g P)</option>`).join('')}
+                  </select>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Live Macro Summary Bar -->
+          <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="grid grid-cols-4 gap-3 w-full sm:w-auto text-center">
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase">Calories</p>
+                <p class="font-display font-extrabold text-base text-slate-900">${totKcal}</p>
+                <p class="text-[10px] text-emerald-700">Goal: ${m.targetKcal}</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase">Protein</p>
+                <p class="font-display font-extrabold text-base text-emerald-700">${Math.round(totPro)}g</p>
+                <p class="text-[10px] text-slate-500">Goal: ${m.targetProtein}g</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase">Fiber</p>
+                <p class="font-display font-extrabold text-base text-teal-700">${Math.round(totFiber)}g</p>
+                <p class="text-[10px] text-slate-500">Target: 30g+</p>
+              </div>
+              <div>
+                <p class="text-[10px] font-bold text-slate-500 uppercase">Est. Cost</p>
+                <p class="font-display font-extrabold text-base text-amber-600">₹${totCost}</p>
+                <p class="text-[10px] text-slate-500">Full Day</p>
+              </div>
+            </div>
+            <button onclick="logMealBuilderToToday(${totKcal}, ${Math.round(totPro)}, ${Math.round(totFiber)})" class="btn-primary w-full sm:w-auto px-5 py-3 rounded-xl text-xs font-bold whitespace-nowrap">
+              <i class="ph-bold ph-plus-circle mr-1"></i> Log to Today's Tracker
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function applyMealPreset(presetId) {
+      selectedPreset = presetId;
+      const preset = FULL_DAY_PRESETS.find(p => p.id === presetId);
+      if (preset) mealBuilderSlots = { ...preset.slots };
+      renderApp();
+    }
+
+    function updateMealSlot(slotKey, itemId) {
+      mealBuilderSlots[slotKey] = itemId;
+      renderApp();
+    }
+
+    function logMealBuilderToToday(kcal, protein, fiber) {
+      const t = todayISO();
+      const idx = state.calorieLogs.findIndex(c => c.date === t);
+      const entry = { date: t, kcal, protein, fiber, sugar: 0, salt: 4 };
+      if (idx >= 0) state.calorieLogs[idx] = entry;
+      else state.calorieLogs.unshift(entry);
+      saveState();
+      showToast(`Logged ${kcal} kcal & ${protein}g protein for today!`, 'emerald');
+    }
+
+    function renderDietMenus() {
+      return `
+        <div class="space-y-5">
+          <div class="aero-card p-4 sm:p-5">
+            <h2 class="font-display font-bold text-base text-slate-900 mb-3">14-Day Gujarati & Kathiyawadi Weight-Loss Menu</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              ${GUJARATI_14_DAY.map(d => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-100 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Day ${d.day}</span>
+                    <span class="text-xs font-semibold text-slate-600">${d.kcal} kcal • <strong class="text-emerald-700">${d.pro}g P</strong></span>
+                  </div>
+                  <p class="text-xs text-slate-700"><strong>BF:</strong> ${d.bf}</p>
+                  <p class="text-xs text-slate-700"><strong>Lunch:</strong> ${d.lunch}</p>
+                  <p class="text-xs text-slate-700"><strong>Dinner:</strong> ${d.dinner}</p>
+                  <p class="text-[11px] text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg">💡 ${d.tip}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="aero-card p-4 sm:p-5">
+            <h2 class="font-display font-bold text-base text-slate-900 mb-3">7-Day All-India Regional Vegetarian Menu</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th class="p-2.5 rounded-l-xl">Day / Region</th>
+                    <th class="p-2.5">Full-Day Menu</th>
+                    <th class="p-2.5">Macros</th>
+                    <th class="p-2.5 rounded-r-xl">Tip</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${ALL_INDIA_7_DAY.map(r => `
+                    <tr>
+                      <td class="p-2.5 font-bold text-emerald-700 whitespace-nowrap">${r.day} • ${r.region}</td>
+                      <td class="p-2.5 text-slate-700">${r.menu}</td>
+                      <td class="p-2.5 whitespace-nowrap font-semibold">${r.kcal} kcal / ${r.pro}g P</td>
+                      <td class="p-2.5 text-slate-500">${r.tip}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDietRecipes() {
+      const cats = ['All', 'Gujarati', 'High-Protein', 'Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+      const filtered = BUDGET_RECIPES.filter(r =>
+        (recipeCat === 'All' || r.cat === recipeCat) &&
+        (r.name.toLowerCase().includes(recipeSearch.toLowerCase()) || r.ing.toLowerCase().includes(recipeSearch.toLowerCase()))
+      );
+
+      return `
+        <div class="space-y-5">
+          <div class="aero-card p-4 sm:p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-display font-bold text-base text-slate-900">40 Budget Indian & Gujarati Veg Recipes (Under ₹45)</h2>
+                <p class="text-xs text-slate-500">Showing ${filtered.length} authentic high-satiety recipes</p>
+              </div>
+              <input type="text" value="${recipeSearch}" oninput="recipeSearch=this.value; renderApp();" placeholder="Search recipe or ingredient..." class="input-aero sm:w-64" />
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${cats.map(c => `
+                <button onclick="recipeCat='${c}'; renderApp();" class="px-3 py-1 rounded-lg text-xs font-semibold ${recipeCat === c ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-emerald-50'}">${c}</button>
+              `).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${filtered.map(r => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-100 flex flex-col justify-between gap-2">
+                  <div>
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700">${r.cat}</span>
+                      <span class="text-xs font-bold text-amber-600">₹${r.cost} • ${r.time}m</span>
+                    </div>
+                    <h4 class="font-display font-bold text-sm text-slate-900 mt-1.5">${r.name}</h4>
+                    <p class="text-[11px] text-slate-500 mt-1">${r.ing}</p>
+                  </div>
+                  <div class="pt-2 border-t border-slate-50 flex justify-between text-xs font-semibold text-slate-700">
+                    <span>${r.kcal} kcal</span>
+                    <span class="text-emerald-700">${r.pro}g Protein</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="aero-card p-4 sm:p-5">
+            <h2 class="font-display font-bold text-base text-slate-900 mb-3">15 High-Impact Indian Smart Swaps</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th class="p-2.5 rounded-l-xl">Instead Of</th>
+                    <th class="p-2.5">Smart Veg Swap</th>
+                    <th class="p-2.5">Saved</th>
+                    <th class="p-2.5 rounded-r-xl">Health Benefit</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${SMART_SWAPS.map(s => `
+                    <tr>
+                      <td class="p-2.5 text-rose-600 line-through">${s.old}</td>
+                      <td class="p-2.5 font-bold text-emerald-700">${s.swap}</td>
+                      <td class="p-2.5 font-semibold text-amber-600 whitespace-nowrap">${s.saved}</td>
+                      <td class="p-2.5 text-slate-600">${s.benefit}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDietDrinks() {
+      return `
+        <div class="aero-card p-4 sm:p-5 space-y-4">
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900">25 Indian Vegetarian Nutrition Drinks & Smoothies</h2>
+            <p class="text-xs text-slate-500">High-protein coolers, gut-friendly chaas, and metabolic detox shots.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${NUTRITION_DRINKS.map(d => `
+              <div class="p-3.5 rounded-2xl bg-white border border-slate-100 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700">${d.cat}</span>
+                  <span class="text-xs font-bold text-amber-600">₹${d.cost}</span>
+                </div>
+                <h4 class="font-display font-bold text-sm text-slate-900">${d.name}</h4>
+                <p class="text-[11px] font-semibold text-emerald-700">${d.kcal} kcal • ${d.pro}g Protein • ⏰ ${d.timing}</p>
+                <p class="text-[11px] text-slate-500">${d.recipe}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDietFoodDB() {
+      const filtered = FOOD_DB.filter(f => f.name.toLowerCase().includes(foodSearch.toLowerCase()));
+      return `
+        <div class="aero-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">Vegetarian Food Nutrition & High-Protein DB</h2>
+              <p class="text-xs text-slate-500">Protein density (g per 100 kcal), Glycemic Index & Satiety.</p>
+            </div>
+            <input type="text" value="${foodSearch}" oninput="foodSearch=this.value; renderApp();" placeholder="Search food..." class="input-aero sm:w-64" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="p-2.5 rounded-l-xl">Food Item</th>
+                  <th class="p-2.5">Kcal</th>
+                  <th class="p-2.5">Protein</th>
+                  <th class="p-2.5">Fiber</th>
+                  <th class="p-2.5">Pro/100kcal</th>
+                  <th class="p-2.5">GI</th>
+                  <th class="p-2.5 rounded-r-xl">Satiety</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${filtered.map(f => `
+                  <tr>
+                    <td class="p-2.5 font-semibold text-slate-800">${f.name}</td>
+                    <td class="p-2.5">${f.kcal}</td>
+                    <td class="p-2.5 font-bold text-emerald-700">${f.pro}g</td>
+                    <td class="p-2.5">${f.fiber}g</td>
+                    <td class="p-2.5 font-semibold text-teal-700">${((f.pro / f.kcal) * 100).toFixed(1)}g</td>
+                    <td class="p-2.5">${f.gi}</td>
+                    <td class="p-2.5"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-semibold">${f.satiety}</span></td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDietTracker() {
+      const m = calcMetrics();
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Log Daily Calories & Gut Health</h3>
+            <form onsubmit="saveCalorieLog(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Date</label>
+                <input type="date" id="calDate" value="${todayISO()}" class="input-aero" required />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Calories (kcal)</label>
+                  <input type="number" id="calKcal" class="input-aero" placeholder="${m.targetKcal}" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Protein (g)</label>
+                  <input type="number" id="calPro" class="input-aero" placeholder="${m.targetProtein}" required />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Fiber (g)</label>
+                  <input type="number" id="calFib" class="input-aero" value="30" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Sugar (g)</label>
+                  <input type="number" id="calSug" class="input-aero" value="5" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Salt (g)</label>
+                  <input type="number" id="calSalt" class="input-aero" value="4" step="0.5" />
+                </div>
+              </div>
+              <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-xs font-bold">Save Daily Nutrition Log</button>
+            </form>
+          </div>
+
+          <div class="aero-card p-5 lg:col-span-2 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Calorie Deficit & Gut Score History</h3>
+            <p class="text-xs text-slate-500">TDEE Reference: <strong>${m.tdee} kcal</strong> • Gut & Sodium Score (/3): Fiber ≥25g, Sugar ≤15g, Salt ≤5g.</p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th class="p-2.5 rounded-l-xl">Date</th>
+                    <th class="p-2.5">Kcal</th>
+                    <th class="p-2.5">Deficit</th>
+                    <th class="p-2.5">Protein</th>
+                    <th class="p-2.5">Gut Score</th>
+                    <th class="p-2.5 rounded-r-xl"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.calorieLogs.length === 0 ? `<tr><td colspan="6" class="p-6 text-center text-slate-400">No nutrition logs yet. Log today's intake or use Meal Builder.</td></tr>` :
+                    state.calorieLogs.map(c => {
+                      const def = m.tdee - Number(c.kcal);
+                      const gut = (Number(c.fiber) >= 25 ? 1 : 0) + (Number(c.sugar) <= 15 ? 1 : 0) + (Number(c.salt) <= 5 ? 1 : 0);
+                      return `
+                        <tr>
+                          <td class="p-2.5 font-semibold">${c.date}</td>
+                          <td class="p-2.5">${c.kcal}</td>
+                          <td class="p-2.5 font-bold ${def >= 0 ? 'text-emerald-600' : 'text-rose-600'}">${def >= 0 ? '-' : '+'}${Math.abs(def)}</td>
+                          <td class="p-2.5 font-semibold text-teal-700">${c.protein}g</td>
+                          <td class="p-2.5"><span class="px-2 py-0.5 rounded-md ${gut === 3 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'} font-bold">${gut}/3</span></td>
+                          <td class="p-2.5"><button onclick="deleteCalLog('${c.date}')" class="text-slate-400 hover:text-rose-500"><i class="ph ph-trash"></i></button></td>
+                        </tr>
+                      `;
+                    }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveCalorieLog(e) {
+      e.preventDefault();
+      const entry = {
+        date: document.getElementById('calDate').value,
+        kcal: Number(document.getElementById('calKcal').value),
+        protein: Number(document.getElementById('calPro').value),
+        fiber: Number(document.getElementById('calFib').value || 0),
+        sugar: Number(document.getElementById('calSug').value || 0),
+        salt: Number(document.getElementById('calSalt').value || 0)
+      };
+      const idx = state.calorieLogs.findIndex(c => c.date === entry.date);
+      if (idx >= 0) state.calorieLogs[idx] = entry;
+      else state.calorieLogs.unshift(entry);
+      saveState();
+      renderApp();
+      showToast('Daily nutrition logged!', 'emerald');
+    }
+
+    function deleteCalLog(date) {
+      state.calorieLogs = state.calorieLogs.filter(c => c.date !== date);
+      saveState();
+      renderApp();
+    }
+
+    function renderDietFestival() {
+      const m = calcMetrics();
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="aero-card p-5 space-y-4">
+            <h3 class="font-display font-bold text-base text-slate-900">Calorie-Banking Feast Recovery Calculator</h3>
+            <p class="text-xs text-slate-500">Enjoy Diwali, Navratri, or weddings guilt-free by banking calories over 3–5 days.</p>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Estimated Feast Extra (kcal)</label>
+                <input type="number" id="feastExtra" value="900" oninput="calcFeastBank()" class="input-aero" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Recovery Days</label>
+                <input type="number" id="feastDays" value="3" min="1" max="7" oninput="calcFeastBank()" class="input-aero" />
+              </div>
+            </div>
+            <div id="feastResult" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 space-y-1">
+              <p>Daily adjustment: <strong>-300 kcal/day</strong> for 3 days (Target: <strong>${Math.max(1200, m.targetKcal - 300)} kcal/day</strong>).</p>
+              <p>Bonus: Add a 20-min brisk walk (+100 kcal) after the feast.</p>
+            </div>
+          </div>
+
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Diwali, Navratri & Travel Survival Swaps</h3>
+            <ul class="space-y-2 text-xs text-slate-700">
+              <li class="p-2.5 rounded-xl bg-white border border-slate-100"><strong>Diwali:</strong> Eat 1 bowl salad + protein chaas before visiting relatives; limit mithai to 1 small piece shared.</li>
+              <li class="p-2.5 rounded-xl bg-white border border-slate-100"><strong>Navratri Fasting:</strong> Swap deep-fried Sabudana Vada with Roasted Makhana, Samak Khichdi, and Curd + Peanuts.</li>
+              <li class="p-2.5 rounded-xl bg-white border border-slate-100"><strong>Train / Flight Travel:</strong> Carry Roasted Chana, Sattu sachets, Almonds, and Khakhra. Avoid oily station snacks.</li>
+              <li class="p-2.5 rounded-xl bg-white border border-slate-100"><strong>Weddings:</strong> Load 50% of plate with Salad & Paneer Tikka first, then 1 Roti + Dal.</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function calcFeastBank() {
+      const m = calcMetrics();
+      const extra = Number(document.getElementById('feastExtra').value || 0);
+      const days = Math.max(1, Number(document.getElementById('feastDays').value || 1));
+      const perDay = Math.round(extra / days);
+      const newTarget = Math.max(1200, m.targetKcal - perDay);
+      document.getElementById('feastResult').innerHTML = `
+        <p>Daily adjustment: <strong>-${perDay} kcal/day</strong> for ${days} day(s) (Adjusted Target: <strong>${newTarget} kcal/day</strong>).</p>
+        <p>Bonus: Add a 20-min post-feast walk & 3.5L water to flush sodium water-retention.</p>
+      `;
+    }
+
+    /*************************************************************************
+     * 8. HUB 3: FITNESS & TRAINING HUB
+     *************************************************************************/
+    function renderWorkoutsHome() {
+      const mode = state.homeWorkoutMode;
+      const todayDone = state.workoutLogs.some(w => w.date === todayISO() && w.completed);
+      const mins = String(Math.floor(workoutTimerSec / 60)).padStart(2, '0');
+      const secs = String(workoutTimerSec % 60).padStart(2, '0');
+
+      return `
+        <div class="space-y-4">
+          <!-- Mode Toggle & Live Timer -->
+          <div class="aero-card p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2 bg-slate-100 p-1 rounded-xl">
+              <button onclick="setHomeMode('bw')" class="px-3.5 py-2 rounded-lg text-xs font-bold transition ${mode === 'bw' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}">Equipment-Free</button>
+              <button onclick="setHomeMode('db')" class="px-3.5 py-2 rounded-lg text-xs font-bold transition ${mode === 'db' ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-600'}">Dumbbells & Bands</button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="px-3.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 font-display font-extrabold text-sm text-emerald-800" id="woTimerDisplay">
+                ⏱ ${mins}:${secs}
+              </div>
+              <button onclick="toggleWorkoutTimer()" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-bold text-slate-700 hover:bg-emerald-50">
+                ${workoutTimerInterval ? 'Pause' : 'Start Timer'}
+              </button>
+              <button onclick="startRestCountdown(45)" class="px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800" id="restBtnDisplay">
+                ${restTimerSec > 0 ? `Rest: ${restTimerSec}s` : '45s Rest'}
+              </button>
+              <button onclick="completeTodayWorkout('Home ' + (state.homeWorkoutMode==='bw'?'Bodyweight':'DB/Band'))" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">
+                ${todayDone ? '✓ Completed Today' : 'Complete Today’s Workout'}
+              </button>
+            </div>
+          </div>
+
+          <!-- 7-Day Split Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${HOME_WORKOUT_SPLIT.map((d, i) => `
+              <div class="aero-card p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-bold text-sm text-emerald-700">${d.day}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${d.focus}</span>
+                </div>
+                <div class="space-y-1.5">
+                  ${(mode === 'bw' ? d.bw : d.db).map((ex, j) => `
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                      <input type="checkbox" class="mt-0.5 accent-emerald-600 rounded" />
+                      <span>${ex}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setHomeMode(m) { state.homeWorkoutMode = m; saveState(); renderApp(); }
+
+    function toggleWorkoutTimer() {
+      if (workoutTimerInterval) {
+        clearInterval(workoutTimerInterval);
+        workoutTimerInterval = null;
+      } else {
+        workoutTimerInterval = setInterval(() => {
+          workoutTimerSec++;
+          const el = document.getElementById('woTimerDisplay');
+          if (el) {
+            el.textContent = `⏱ ${String(Math.floor(workoutTimerSec / 60)).padStart(2, '0')}:${String(workoutTimerSec % 60).padStart(2, '0')}`;
+          }
+        }, 1000);
+      }
+      renderApp();
+    }
+
+    function startRestCountdown(sec) {
+      if (restTimerInterval) clearInterval(restTimerInterval);
+      restTimerSec = sec;
+      restTimerInterval = setInterval(() => {
+        restTimerSec--;
+        const el = document.getElementById('restBtnDisplay');
+        if (el) el.textContent = restTimerSec > 0 ? `Rest: ${restTimerSec}s` : '45s Rest';
+        if (restTimerSec <= 0) {
+          clearInterval(restTimerInterval);
+          restTimerInterval = null;
+          showToast('Rest complete! Next set!', 'emerald');
+        }
+      }, 1000);
+      renderApp();
+    }
+
+    function completeTodayWorkout(type) {
+      const t = todayISO();
+      const idx = state.workoutLogs.findIndex(w => w.date === t);
+      const dur = Math.max(20, Math.round(workoutTimerSec / 60));
+      const entry = { date: t, type, duration: dur, completed: true };
+      if (idx >= 0) state.workoutLogs[idx] = entry;
+      else state.workoutLogs.unshift(entry);
+      saveState();
+      renderApp();
+      showToast('Workout logged for today! 💪', 'emerald');
+    }
+
+    function renderWorkoutsGym() {
+      const days = [...new Set(GYM_PPL_EXERCISES.map(e => e.day))];
+      return `
+        <div class="space-y-4">
+          <div class="aero-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">6-Day Push / Pull / Legs (PPL) Gym Lab</h2>
+              <p class="text-xs text-slate-500">36 Machine, Barbell & Cable exercises with auto-saved Working Weight (kg).</p>
+            </div>
+            <button onclick="completeTodayWorkout('Gym PPL')" class="btn-primary px-4 py-2 rounded-xl text-xs font-bold">Log Gym Session Today</button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            ${days.map(day => `
+              <div class="aero-card p-4 space-y-2.5">
+                <h3 class="font-display font-bold text-sm text-emerald-700">${day}</h3>
+                <div class="divide-y divide-slate-100">
+                  ${GYM_PPL_EXERCISES.filter(e => e.day === day).map(ex => `
+                    <div class="py-2 flex items-center justify-between gap-2">
+                      <div>
+                        <p class="text-xs font-semibold text-slate-800">${ex.name}</p>
+                        <p class="text-[11px] text-slate-500">${ex.sets} sets × ${ex.reps} • Rest ${ex.rest}</p>
+                      </div>
+                      <div class="flex items-center gap-1">
+                        <input type="number" step="2.5" placeholder="kg" value="${state.gymWeights[ex.id] || ''}" onchange="saveGymWeight('${ex.id}', this.value)" class="w-16 px-2 py-1 text-xs rounded-lg border border-slate-200 text-center font-bold text-emerald-800" />
+                        <span class="text-[10px] text-slate-400">kg</span>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function saveGymWeight(id, val) {
+      state.gymWeights[id] = val;
+      saveState();
+      showToast('Working weight saved!', 'emerald');
+    }
+
+    function renderWorkoutsLibrary() {
+      const cats = ['All', 'Bodyweight', 'Dumbbell', 'Resistance Band', 'Desi Akhada', 'Yoga & Pranayama'];
+      const filtered = EXERCISE_LIBRARY.filter(e =>
+        (libCat === 'All' || e.cat === libCat) &&
+        e.name.toLowerCase().includes(libSearch.toLowerCase())
+      );
+      return `
+        <div class="space-y-5">
+          <div class="aero-card p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <h2 class="font-display font-bold text-base text-slate-900">Home Exercise Library & Form Cues</h2>
+              <input type="text" value="${libSearch}" oninput="libSearch=this.value; renderApp();" placeholder="Search exercise..." class="input-aero sm:w-60" />
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${cats.map(c => `<button onclick="libCat='${c}'; renderApp();" class="px-3 py-1 rounded-lg text-xs font-semibold ${libCat === c ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">${c}</button>`).join('')}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${filtered.map(e => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-100 space-y-1">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-teal-50 text-teal-700">${e.cat}</span>
+                  <h4 class="font-display font-bold text-sm text-slate-900">${e.name}</h4>
+                  <p class="text-[11px] font-semibold text-emerald-700">Target: ${e.target}</p>
+                  <p class="text-[11px] text-slate-500">Cue: ${e.cue}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="aero-card p-4 sm:p-5 space-y-3">
+            <h2 class="font-display font-bold text-base text-slate-900">18 Bonus Workout Circuits</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              ${BONUS_CIRCUITS.map(b => `
+                <div class="p-3.5 rounded-2xl bg-white border border-slate-100 space-y-1">
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md bg-amber-50 text-amber-700">${b.type}</span>
+                  <h4 class="font-display font-bold text-sm text-slate-900">${b.name}</h4>
+                  <p class="text-[11px] text-slate-600">${b.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkoutsEstimator() {
+      const m = calcMetrics();
+      return `
+        <div class="space-y-5">
+          <!-- MET Calorie Estimator -->
+          <div class="aero-card p-5 space-y-4">
+            <h2 class="font-display font-bold text-base text-slate-900">MET-Based Exercise Calorie Estimator</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Activity (25 Options)</label>
+                <select id="metAct" onchange="calcMET()" class="input-aero">
+                  ${MET_ACTIVITIES.map((a, i) => `<option value="${a.met}">${a.name} (${a.met} MET)</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Duration (mins)</label>
+                <input type="number" id="metDur" value="40" oninput="calcMET()" class="input-aero" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Weight (kg)</label>
+                <input type="number" id="metWt" value="${m.currentWeight}" oninput="calcMET()" class="input-aero" />
+              </div>
+            </div>
+            <div id="metResult" class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 grid grid-cols-3 gap-3 text-center">
+              <div><p class="text-[10px] font-bold text-slate-500">PER SESSION</p><p class="font-display font-extrabold text-lg text-emerald-700">${Math.round((4.3 * 3.5 * m.currentWeight / 200) * 40)} kcal</p></div>
+              <div><p class="text-[10px] font-bold text-slate-500">5x / WEEK</p><p class="font-display font-extrabold text-lg text-teal-700">${Math.round((4.3 * 3.5 * m.currentWeight / 200) * 40 * 5)} kcal</p></div>
+              <div><p class="text-[10px] font-bold text-slate-500">EST. FAT/MONTH</p><p class="font-display font-extrabold text-lg text-amber-600">${(((4.3 * 3.5 * m.currentWeight / 200) * 40 * 20) / 7700).toFixed(2)} kg</p></div>
+            </div>
+          </div>
+
+          <!-- 16 Strength Benchmarks + 12-Min Mobility -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="aero-card p-5 space-y-3">
+              <h3 class="font-display font-bold text-base text-slate-900">16 Lifetime Strength Benchmarks</h3>
+              <div class="space-y-2 max-h-80 overflow-y-auto pr-1">
+                ${STRENGTH_BENCHMARKS.map(s => `
+                  <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-white border border-slate-100">
+                    <div>
+                      <p class="text-xs font-semibold text-slate-800">${s.name}</p>
+                      <p class="text-[10px] text-emerald-700">Goal: ${s.target}</p>
+                    </div>
+                    <input type="text" placeholder="Your PR" value="${state.strengthLogs[s.id] || ''}" onchange="state.strengthLogs['${s.id}']=this.value; saveState(); showToast('PR Saved!','emerald');" class="w-24 px-2 py-1 text-xs rounded-lg border border-slate-200 text-center font-semibold" />
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="aero-card p-5 space-y-3">
+              <h3 class="font-display font-bold text-base text-slate-900">12-Min Daily Stretching & Mobility Routine</h3>
+              <div class="space-y-2">
+                ${MOBILITY_12_MIN.map(m => `
+                  <div class="p-3 rounded-xl bg-white border border-slate-100 flex items-center gap-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 text-xs font-bold whitespace-nowrap">${m.min}</span>
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">${m.move}</p>
+                      <p class="text-[11px] text-slate-500">${m.benefit}</p>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calcMET() {
+      const met = Number(document.getElementById('metAct').value);
+      const dur = Number(document.getElementById('metDur').value || 0);
+      const wt = Number(document.getElementById('metWt').value || 70);
+      const sess = Math.round((met * 3.5 * wt / 200) * dur);
+      const wk = sess * 5;
+      const fatMo = ((sess * 20) / 7700).toFixed(2);
+      document.getElementById('metResult').innerHTML = `
+        <div><p class="text-[10px] font-bold text-slate-500">PER SESSION</p><p class="font-display font-extrabold text-lg text-emerald-700">${sess} kcal</p></div>
+        <div><p class="text-[10px] font-bold text-slate-500">5x / WEEK</p><p class="font-display font-extrabold text-lg text-teal-700">${wk} kcal</p></div>
+        <div><p class="text-[10px] font-bold text-slate-500">EST. FAT/MONTH</p><p class="font-display font-extrabold text-lg text-amber-600">${fatMo} kg</p></div>
+      `;
+    }
+
+    function renderWorkoutsBadges() {
+      const m = calcMetrics();
+      const totalWo = state.workoutLogs.filter(w => w.completed).length;
+      const totalSteps = state.dailyLogs.reduce((s, l) => s + Number(l.steps || 0), 0);
+      const tenKDays = state.dailyLogs.filter(l => Number(l.steps) >= 10000).length;
+      const waterDays = state.dailyLogs.filter(l => Number(l.water) >= 3).length;
+      const sleepDays = state.dailyLogs.filter(l => Number(l.sleep) >= 7.5).length;
+
+      const badges = [
+        { name: 'First Step Taken', desc: 'Complete 1 workout', cur: totalWo, req: 1 },
+        { name: '7-Day Habit Builder', desc: '7 daily logs recorded', cur: state.dailyLogs.length, req: 7 },
+        { name: '30-Day Consistency Pro', desc: '30 daily logs recorded', cur: state.dailyLogs.length, req: 30 },
+        { name: 'Century Club', desc: '100 lifetime workouts', cur: totalWo, req: 100 },
+        { name: '10K Step Club', desc: 'Hit 10,000 steps in a day', cur: tenKDays, req: 1 },
+        { name: 'Million Step Walker', desc: '1,000,000 lifetime steps', cur: totalSteps, req: 1000000 },
+        { name: '5 kg Milestone', desc: 'Lose 5 kg from start', cur: Math.max(0, m.totalLost), req: 5 },
+        { name: '10 kg Transformer', desc: 'Lose 10 kg from start', cur: Math.max(0, m.totalLost), req: 10 },
+        { name: 'Hydration Hero', desc: '7 days with ≥3L water', cur: waterDays, req: 7 },
+        { name: 'Sleep Master', desc: '7 days with ≥7.5h sleep', cur: sleepDays, req: 7 },
+        { name: '5/5 Streak Starter', desc: '3-day perfect habit streak', cur: m.bestStreak, req: 3 },
+        { name: '5/5 Streak Legend', desc: '14-day perfect habit streak', cur: m.bestStreak, req: 14 },
+        { name: 'Macro Tracker', desc: 'Log 10 days of nutrition', cur: state.calorieLogs.length, req: 10 },
+        { name: 'Protein Champion', desc: 'Hit daily protein goal', cur: state.calorieLogs.filter(c => c.protein >= m.targetProtein).length, req: 5 },
+        { name: 'Iron Novice', desc: 'Log 5 gym exercise weights', cur: Object.keys(state.gymWeights).length, req: 5 },
+        { name: 'PPL Warrior', desc: 'Log 18 gym exercise weights', cur: Object.keys(state.gymWeights).length, req: 18 },
+        { name: 'Journal Keeper', desc: 'Write 5 reflection remarks', cur: state.remarks.length, req: 5 },
+        { name: 'NSV Collector', desc: 'Record 3 milestones', cur: state.milestones.length, req: 3 },
+        { name: 'Smart Shopper', desc: 'Log 4 weekly grocery budgets', cur: state.budgetLogs.length, req: 4 },
+        { name: 'Lifetime Veg Pro', desc: 'Complete profile & 15 workouts', cur: (state.profile.setupDone ? 1 : 0) + totalWo, req: 16 }
+      ];
+
+      const unlocked = badges.filter(b => b.cur >= b.req).length;
+
+      return `
+        <div class="aero-card p-4 sm:p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">20 Lifetime Workout & Health Achievements</h2>
+              <p class="text-xs text-slate-500">Auto-calculated live from your daily logs.</p>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">${unlocked} / 20 Unlocked</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${badges.map(b => {
+              const pct = Math.min(100, Math.round((b.cur / b.req) * 100));
+              const done = b.cur >= b.req;
+              return `
+                <div class="p-3.5 rounded-2xl border ${done ? 'bg-emerald-50/70 border-emerald-200' : 'bg-white border-slate-100'} space-y-2">
+                  <div class="flex items-center justify-between">
+                    <i class="ph-fill ph-trophy text-xl ${done ? 'text-amber-500' : 'text-slate-300'}"></i>
+                    <span class="text-[10px] font-bold ${done ? 'text-emerald-700' : 'text-slate-400'}">${pct}%</span>
+                  </div>
+                  <div>
+                    <h4 class="font-display font-bold text-xs text-slate-900">${b.name}</h4>
+                    <p class="text-[11px] text-slate-500">${b.desc}</p>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full ${done ? 'bg-emerald-500' : 'bg-teal-400'}" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 9. HUB 4: BUDGET, GROCERY & PANTRY OS
+     *************************************************************************/
+    function renderBudgetShopping() {
+      const totalCart = state.shoppingList.reduce((s, i) => s + Number(i.price || 0), 0);
+      const spentSoFar = state.shoppingList.filter(i => i.bought).reduce((s, i) => s + Number(i.price || 0), 0);
+      const remaining = totalCart - spentSoFar;
+
+      return `
+        <div class="space-y-4">
+          <div class="grid grid-cols-3 gap-3">
+            <div class="aero-card p-3.5 text-center">
+              <p class="text-[11px] font-semibold text-slate-500">Total Cart Est.</p>
+              <p class="font-display font-extrabold text-lg text-slate-900">₹${totalCart}</p>
+            </div>
+            <div class="aero-card p-3.5 text-center">
+              <p class="text-[11px] font-semibold text-slate-500">Spent So Far</p>
+              <p class="font-display font-extrabold text-lg text-emerald-600">₹${spentSoFar}</p>
+            </div>
+            <div class="aero-card p-3.5 text-center">
+              <p class="text-[11px] font-semibold text-slate-500">Remaining</p>
+              <p class="font-display font-extrabold text-lg text-amber-600">₹${remaining}</p>
+            </div>
+          </div>
+
+          <div class="aero-card p-4 sm:p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-display font-bold text-base text-slate-900">30-Item Indian Veg Weekly Shopping Calculator</h2>
+              <button onclick="resetShoppingChecks()" class="text-xs font-semibold text-emerald-700 hover:underline">Uncheck All</button>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${state.shoppingList.map((item, idx) => `
+                <div class="py-2 flex items-center justify-between gap-2">
+                  <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+                    <input type="checkbox" ${item.bought ? 'checked' : ''} onchange="toggleShopItem(${idx})" class="w-4 h-4 accent-emerald-600 rounded" />
+                    <span class="text-xs ${item.bought ? 'line-through text-slate-400' : 'font-semibold text-slate-800'}">${item.name}</span>
+                  </label>
+                  <input type="text" value="${item.qty}" onchange="updateShopField(${idx}, 'qty', this.value)" class="w-14 px-2 py-1 text-xs rounded-lg border border-slate-200 text-center" />
+                  <div class="flex items-center gap-1">
+                    <span class="text-xs text-slate-400">₹</span>
+                    <input type="number" value="${item.price}" onchange="updateShopField(${idx}, 'price', Number(this.value))" class="w-16 px-2 py-1 text-xs rounded-lg border border-slate-200 text-right font-bold text-slate-800" />
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleShopItem(idx) { state.shoppingList[idx].bought = !state.shoppingList[idx].bought; saveState(); renderApp(); }
+    function updateShopField(idx, field, val) { state.shoppingList[idx][field] = val; saveState(); renderApp(); }
+    function resetShoppingChecks() { state.shoppingList.forEach(i => i.bought = false); saveState(); renderApp(); }
+
+    function renderBudgetPantry() {
+      const reorderCost = state.pantryList.filter(p => p.status !== 'In Stock').reduce((s, p) => s + Number(p.reorderCost || 0), 0);
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Sunday Batch-Prep Checklist</h3>
+            <div class="space-y-2">
+              ${SUNDAY_PREP_TASKS.map((t, i) => `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-100 cursor-pointer">
+                  <input type="checkbox" ${state.sundayPrep[i] ? 'checked' : ''} onchange="state.sundayPrep[${i}]=!state.sundayPrep[${i}]; saveState(); renderApp();" class="mt-0.5 accent-emerald-600 rounded" />
+                  <span class="text-xs ${state.sundayPrep[i] ? 'line-through text-slate-400' : 'text-slate-700'}">${t}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="aero-card p-5 lg:col-span-2 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-display font-bold text-base text-slate-900">25-Item Pantry Inventory OS</h3>
+                <p class="text-xs text-slate-500">Items marked Low or Out trigger Dashboard Auto-Reminders.</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">Est. Reorder: ₹${reorderCost}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${state.pantryList.map((p, idx) => `
+                <div class="p-2.5 rounded-xl bg-white border border-slate-100 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold text-slate-800">${p.name}</p>
+                    <p class="text-[10px] text-slate-400">Est. ₹${p.reorderCost}</p>
+                  </div>
+                  <select onchange="state.pantryList[${idx}].status=this.value; saveState(); renderApp();" class="text-xs font-bold rounded-lg px-2 py-1 border ${p.status === 'In Stock' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : p.status === 'Low' ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-rose-50 text-rose-700 border-rose-200'}">
+                    <option value="In Stock" ${p.status === 'In Stock' ? 'selected' : ''}>In Stock</option>
+                    <option value="Low" ${p.status === 'Low' ? 'selected' : ''}>Low</option>
+                    <option value="Out" ${p.status === 'Out' ? 'selected' : ''}>Out</option>
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBudgetMonthly() {
+      const m = calcMetrics();
+      const rem = state.monthlyBudgetTarget - m.monthlySpend;
+      const dayOfMonth = new Date().getDate();
+      const perDayAvg = dayOfMonth > 0 ? Math.round(m.monthlySpend / dayOfMonth) : 0;
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Log Weekly Grocery Spend</h3>
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Monthly Target Budget (₹)</label>
+              <input type="number" value="${state.monthlyBudgetTarget}" onchange="state.monthlyBudgetTarget=Number(this.value); saveState(); renderApp();" class="input-aero" />
+            </div>
+            <form onsubmit="addBudgetLog(event)" class="space-y-2.5 pt-2 border-t border-slate-100">
+              <input type="date" id="bgDate" value="${todayISO()}" class="input-aero" required />
+              <input type="number" id="bgAmount" placeholder="Amount Spent (₹)" class="input-aero" required />
+              <input type="text" id="bgNote" placeholder="Note (e.g., Week 1 Veggies & Dal)" class="input-aero" required />
+              <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-xs font-bold">+ Add Expense</button>
+            </form>
+          </div>
+
+          <div class="aero-card p-5 lg:col-span-2 space-y-4">
+            <div class="grid grid-cols-3 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-slate-50"><p class="text-[10px] font-bold text-slate-500">SPENT THIS MONTH</p><p class="font-display font-extrabold text-lg text-slate-900">₹${m.monthlySpend}</p></div>
+              <div class="p-3 rounded-2xl bg-emerald-50"><p class="text-[10px] font-bold text-emerald-700">REMAINING</p><p class="font-display font-extrabold text-lg ${rem >= 0 ? 'text-emerald-700' : 'text-rose-600'}">₹${rem}</p></div>
+              <div class="p-3 rounded-2xl bg-amber-50"><p class="text-[10px] font-bold text-amber-700">AVG ₹ / DAY</p><p class="font-display font-extrabold text-lg text-amber-700">₹${perDayAvg}</p></div>
+            </div>
+            <div class="space-y-2">
+              ${state.budgetLogs.length === 0 ? `<p class="text-xs text-slate-400 text-center py-6">No grocery expenses logged yet.</p>` :
+                state.budgetLogs.map(b => `
+                  <div class="p-3 rounded-xl bg-white border border-slate-100 flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold text-slate-800">${b.note}</p>
+                      <p class="text-[11px] text-slate-400">${b.date}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <span class="text-sm font-extrabold text-emerald-700">₹${b.amount}</span>
+                      <button onclick="deleteBudgetLog('${b.id}')" class="text-slate-400 hover:text-rose-500"><i class="ph ph-trash"></i></button>
+                    </div>
+                  </div>
+                `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addBudgetLog(e) {
+      e.preventDefault();
+      state.budgetLogs.unshift({
+        id: 'bg_' + Date.now(),
+        date: document.getElementById('bgDate').value,
+        amount: Number(document.getElementById('bgAmount').value),
+        note: document.getElementById('bgNote').value.trim()
+      });
+      saveState();
+      renderApp();
+      showToast('Expense logged!', 'emerald');
+    }
+
+    function deleteBudgetLog(id) {
+      state.budgetLogs = state.budgetLogs.filter(b => b.id !== id);
+      saveState();
+      renderApp();
+    }
+
+    function renderBudgetProteinCost() {
+      const list = PROTEIN_COST_DB.map(p => {
+        const per100gPro = Math.round((p.priceKg / (p.proPer100g * 10)) * 100);
+        const per10gPro = (per100gPro / 10).toFixed(1);
+        return { ...p, per100gPro, per10gPro: Number(per10gPro) };
+      }).sort((a, b) => proteinSortBy === 'per10g' ? a.per10gPro - b.per10gPro : b.proPer100g - a.proPer100g);
+
+      return `
+        <div class="aero-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">30 Indian Veg Protein Cost Comparison</h2>
+              <p class="text-xs text-slate-500">Ranked by true cost per 10g & 100g of pure protein.</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="proteinSortBy='per10g'; renderApp();" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${proteinSortBy === 'per10g' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">Sort by Cheapest ₹</button>
+              <button onclick="proteinSortBy='density'; renderApp();" class="px-3 py-1.5 rounded-lg text-xs font-semibold ${proteinSortBy === 'density' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}">Sort by Highest Protein %</button>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-50 text-slate-600">
+                <tr>
+                  <th class="p-2.5 rounded-l-xl">Source</th>
+                  <th class="p-2.5">Price/kg</th>
+                  <th class="p-2.5">Protein/100g</th>
+                  <th class="p-2.5">₹ / 10g Pro</th>
+                  <th class="p-2.5 rounded-r-xl">₹ / 100g Pure Pro</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${list.map((p, i) => `
+                  <tr>
+                    <td class="p-2.5 font-semibold text-slate-800">${i + 1}. ${p.name}</td>
+                    <td class="p-2.5">₹${p.priceKg}</td>
+                    <td class="p-2.5 font-bold text-teal-700">${p.proPer100g}g</td>
+                    <td class="p-2.5 font-extrabold text-emerald-700">₹${p.per10gPro}</td>
+                    <td class="p-2.5 font-semibold text-amber-700">₹${p.per100gPro}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 10. HUB 5: LABS, CALCULATORS & HABITS HUB
+     *************************************************************************/
+    function renderLabsCalculators() {
+      const m = calcMetrics();
+      const p = state.profile;
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- US Navy Body Fat % -->
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">US Navy Body Fat % Calculator</h3>
+            <div class="grid grid-cols-3 gap-2">
+              <div><label class="text-[11px] font-semibold text-slate-600">Waist (cm)</label><input type="number" id="bfWaist" value="88" oninput="calcBodyFat()" class="input-aero" /></div>
+              <div><label class="text-[11px] font-semibold text-slate-600">Neck (cm)</label><input type="number" id="bfNeck" value="38" oninput="calcBodyFat()" class="input-aero" /></div>
+              <div><label class="text-[11px] font-semibold text-slate-600">Hip (cm, F)</label><input type="number" id="bfHip" value="96" oninput="calcBodyFat()" class="input-aero" /></div>
+            </div>
+            <div id="bfResult" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-900">
+              Adjust tape measurements above to compute Body Fat %.
+            </div>
+          </div>
+
+          <!-- 90 / 180-Day Scenario Simulator -->
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">90 & 180-Day Fat-Loss Scenario Simulator</h3>
+            <div>
+              <label class="text-xs font-semibold text-slate-700">Daily Calorie Deficit: <strong id="simDefVal" class="text-emerald-700">500 kcal/day</strong></label>
+              <input type="range" id="simDefRange" min="200" max="800" step="50" value="500" oninput="calcScenarioSim()" class="w-full accent-emerald-600 mt-1" />
+            </div>
+            <div id="simResult" class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-3 rounded-2xl bg-white border border-slate-200">
+                <p class="text-[10px] font-bold text-slate-500">90-DAY WEIGHT</p>
+                <p class="font-display font-extrabold text-lg text-emerald-700">${(m.currentWeight - (500 * 90 / 7700)).toFixed(1)} kg</p>
+                <p class="text-[10px] text-slate-500">(-${(500 * 90 / 7700).toFixed(1)} kg)</p>
+              </div>
+              <div class="p-3 rounded-2xl bg-white border border-slate-200">
+                <p class="text-[10px] font-bold text-slate-500">180-DAY WEIGHT</p>
+                <p class="font-display font-extrabold text-lg text-teal-700">${(m.currentWeight - (500 * 180 / 7700)).toFixed(1)} kg</p>
+                <p class="text-[10px] text-slate-500">(-${(500 * 180 / 7700).toFixed(1)} kg)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function calcBodyFat() {
+      const p = state.profile;
+      const w = Number(document.getElementById('bfWaist').value || 85);
+      const n = Number(document.getElementById('bfNeck').value || 38);
+      const h = Number(document.getElementById('bfHip').value || 95);
+      let bf = 0;
+      if (p.gender === 'male') {
+        bf = 495 / (1.0324 - 0.19077 * Math.log10(Math.max(1, w - n)) + 0.15456 * Math.log10(p.height)) - 450;
+      } else {
+        bf = 495 / (1.29579 - 0.35004 * Math.log10(Math.max(1, w + h - n)) + 0.22100 * Math.log10(p.height)) - 450;
+      }
+      bf = Math.max(4, Math.min(55, bf)).toFixed(1);
+      document.getElementById('bfResult').innerHTML = `Estimated Body Fat: <strong class="text-base text-emerald-700">${bf}%</strong> • Waist-to-Height Ratio: <strong>${(w / p.height).toFixed(2)}</strong>`;
+    }
+
+    function calcScenarioSim() {
+      const m = calcMetrics();
+      const def = Number(document.getElementById('simDefRange').value);
+      document.getElementById('simDefVal').textContent = `${def} kcal/day`;
+      const loss90 = (def * 90) / 7700;
+      const loss180 = (def * 180) / 7700;
+      document.getElementById('simResult').innerHTML = `
+        <div class="p-3 rounded-2xl bg-white border border-slate-200">
+          <p class="text-[10px] font-bold text-slate-500">90-DAY WEIGHT</p>
+          <p class="font-display font-extrabold text-lg text-emerald-700">${(m.currentWeight - loss90).toFixed(1)} kg</p>
+          <p class="text-[10px] text-slate-500">(-${loss90.toFixed(1)} kg)</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-white border border-slate-200">
+          <p class="text-[10px] font-bold text-slate-500">180-DAY WEIGHT</p>
+          <p class="font-display font-extrabold text-lg text-teal-700">${(m.currentWeight - loss180).toFixed(1)} kg</p>
+          <p class="text-[10px] text-slate-500">(-${loss180.toFixed(1)} kg)</p>
+        </div>
+      `;
+    }
+
+    function renderLabsHabits() {
+      const m = calcMetrics();
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Quick Daily Habit & Weight Logger</h3>
+            <form onsubmit="saveHabitLog(event)" class="space-y-3">
+              <div><label class="text-xs font-semibold text-slate-700">Date</label><input type="date" id="habDate" value="${todayISO()}" class="input-aero" required /></div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-xs font-semibold text-slate-700">Morning Wt (kg)</label><input type="number" step="0.1" id="habWt" class="input-aero" placeholder="${m.currentWeight}" /></div>
+                <div><label class="text-xs font-semibold text-slate-700">Waist (cm)</label><input type="number" step="0.5" id="habWaist" class="input-aero" placeholder="86" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-xs font-semibold text-slate-700">Water (L, ≥3)</label><input type="number" step="0.2" id="habWater" class="input-aero" placeholder="3.2" /></div>
+                <div><label class="text-xs font-semibold text-slate-700">Sleep (hrs, ≥7.5)</label><input type="number" step="0.5" id="habSleep" class="input-aero" placeholder="7.5" /></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div><label class="text-xs font-semibold text-slate-700">Steps (≥8500)</label><input type="number" id="habSteps" class="input-aero" placeholder="9000" /></div>
+                <div><label class="text-xs font-semibold text-slate-700">Walk/Run (km)</label><input type="number" step="0.1" id="habKm" class="input-aero" placeholder="5.0" /></div>
+              </div>
+              <button type="submit" class="btn-primary w-full py-2.5 rounded-xl text-xs font-bold">Save Daily Log</button>
+            </form>
+          </div>
+
+          <div class="aero-card p-5 lg:col-span-2 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base text-slate-900">Habit Compliance & 5-Pillar Streak</h3>
+              <span class="px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 text-xs font-bold">Best 5/5 Streak: ${m.bestStreak} days</span>
+            </div>
+            <div class="h-44 relative">
+              <canvas id="habitComplianceChart"></canvas>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-50 text-slate-600">
+                  <tr>
+                    <th class="p-2 rounded-l-xl">Date</th>
+                    <th class="p-2">Wt</th>
+                    <th class="p-2">Water</th>
+                    <th class="p-2">Sleep</th>
+                    <th class="p-2">Steps</th>
+                    <th class="p-2 rounded-r-xl"></th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${state.dailyLogs.length === 0 ? `<tr><td colspan="6" class="p-5 text-center text-slate-400">No habit logs yet. Log today's baseline!</td></tr>` :
+                    state.dailyLogs.slice(0, 10).map(l => `
+                      <tr>
+                        <td class="p-2 font-semibold">${l.date}</td>
+                        <td class="p-2">${l.weight || '—'} kg</td>
+                        <td class="p-2 ${l.water >= 3 ? 'text-emerald-700 font-bold' : ''}">${l.water || 0} L</td>
+                        <td class="p-2 ${l.sleep >= 7.5 ? 'text-emerald-700 font-bold' : ''}">${l.sleep || 0} h</td>
+                        <td class="p-2 ${l.steps >= 8500 ? 'text-emerald-700 font-bold' : ''}">${l.steps || 0}</td>
+                        <td class="p-2"><button onclick="deleteHabitLog('${l.date}')" class="text-slate-400 hover:text-rose-500"><i class="ph ph-trash"></i></button></td>
+                      </tr>
+                    `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function initHabitChart() {
+      const ctx = document.getElementById('habitComplianceChart');
+      if (!ctx) return;
+      const logs = [...state.dailyLogs].sort((a, b) => a.date.localeCompare(b.date)).slice(-10);
+      activeCharts.habit = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: logs.length ? logs.map(l => l.date.slice(5)) : ['No Logs'],
+          datasets: [{
+            label: 'Steps (x1000)',
+            data: logs.length ? logs.map(l => Number((l.steps / 1000).toFixed(1))) : [0],
+            backgroundColor: '#059669',
+            borderRadius: 6
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function saveHabitLog(e) {
+      e.preventDefault();
+      const entry = {
+        date: document.getElementById('habDate').value,
+        weight: Number(document.getElementById('habWt').value || 0),
+        waist: Number(document.getElementById('habWaist').value || 0),
+        water: Number(document.getElementById('habWater').value || 0),
+        sleep: Number(document.getElementById('habSleep').value || 0),
+        steps: Number(document.getElementById('habSteps').value || 0),
+        walkKm: Number(document.getElementById('habKm').value || 0)
+      };
+      const idx = state.dailyLogs.findIndex(l => l.date === entry.date);
+      if (idx >= 0) state.dailyLogs[idx] = entry;
+      else state.dailyLogs.unshift(entry);
+      saveState();
+      renderApp();
+      showToast('Daily habit log saved!', 'emerald');
+    }
+
+    function deleteHabitLog(date) {
+      state.dailyLogs = state.dailyLogs.filter(l => l.date !== date);
+      saveState();
+      renderApp();
+    }
+
+    function renderLabsClinical() {
+      const lr = state.labResults;
+      const biomarkers = [
+        { key: 'hba1c', label: 'HbA1c (%)', range: '< 5.7%' },
+        { key: 'b12', label: 'Vitamin B12 (pg/mL)', range: '300 - 900' },
+        { key: 'vitD', label: 'Vitamin D3 (ng/mL)', range: '30 - 80' },
+        { key: 'ferritin', label: 'Iron / Ferritin (ng/mL)', range: '30 - 300' },
+        { key: 'ldl', label: 'LDL Cholesterol (mg/dL)', range: '< 100' },
+        { key: 'hdl', label: 'HDL Cholesterol (mg/dL)', range: '> 45' },
+        { key: 'tsh', label: 'Thyroid TSH (mIU/L)', range: '0.5 - 4.5' },
+        { key: 'rhr', label: 'Resting Heart Rate (bpm)', range: '55 - 75' }
+      ];
+
+      return `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Monthly Tape Measurements -->
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Monthly Body Tape Measurements (cm)</h3>
+            <form onsubmit="addMeasurement(event)" class="grid grid-cols-3 gap-2">
+              <input type="number" step="0.5" id="mChest" placeholder="Chest" class="input-aero" required />
+              <input type="number" step="0.5" id="mWaist" placeholder="Waist" class="input-aero" required />
+              <input type="number" step="0.5" id="mHips" placeholder="Hips" class="input-aero" required />
+              <input type="number" step="0.5" id="mArms" placeholder="Arms" class="input-aero" />
+              <input type="number" step="0.5" id="mThighs" placeholder="Thighs" class="input-aero" />
+              <button type="submit" class="btn-primary rounded-xl text-xs font-bold">+ Log</button>
+            </form>
+            <div class="space-y-1.5 max-h-60 overflow-y-auto">
+              ${state.measurements.length === 0 ? `<p class="text-xs text-slate-400 text-center py-4">No tape logs yet.</p>` :
+                state.measurements.map(ms => `
+                  <div class="p-2.5 rounded-xl bg-white border border-slate-100 text-xs flex justify-between">
+                    <span class="font-bold text-emerald-700">${ms.date}</span>
+                    <span>W: ${ms.waist} • C: ${ms.chest} • H: ${ms.hips} • WHtR: ${(ms.waist / state.profile.height).toFixed(2)}</span>
+                  </div>
+                `).join('')}
+            </div>
+          </div>
+
+          <!-- Vegetarian Bloodwork Lab -->
+          <div class="aero-card p-5 space-y-3">
+            <h3 class="font-display font-bold text-base text-slate-900">Vegetarian Bloodwork & Biomarker Lab</h3>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${biomarkers.map(b => `
+                <div class="p-2.5 rounded-xl bg-white border border-slate-100">
+                  <div class="flex justify-between text-[10px] font-semibold text-slate-500 mb-1">
+                    <span>${b.label}</span>
+                    <span class="text-emerald-700">${b.range}</span>
+                  </div>
+                  <input type="text" value="${lr[b.key] || ''}" onchange="state.labResults['${b.key}']=this.value; saveState(); showToast('Biomarker saved!','emerald');" placeholder="Enter value" class="input-aero py-1 text-xs font-bold" />
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addMeasurement(e) {
+      e.preventDefault();
+      state.measurements.unshift({
+        date: todayISO(),
+        chest: Number(document.getElementById('mChest').value),
+        waist: Number(document.getElementById('mWaist').value),
+        hips: Number(document.getElementById('mHips').value),
+        arms: Number(document.getElementById('mArms').value || 0),
+        thighs: Number(document.getElementById('mThighs').value || 0)
+      });
+      saveState();
+      renderApp();
+      showToast('Measurements logged!', 'emerald');
+    }
+
+    function renderLabsSupplements() {
+      const activeCost = state.supplements.filter(s => s.active).reduce((sum, s) => sum + Number(s.cost || 0), 0);
+      return `
+        <div class="aero-card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-bold text-base text-slate-900">15 Vegetarian Supplements & Refill Tracker</h2>
+              <p class="text-xs text-slate-500">Active items with ≤5 days left trigger Dashboard Auto-Reminders.</p>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800">Active Monthly Cost: ₹${activeCost}</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            ${state.supplements.map((s, idx) => `
+              <div class="p-3 rounded-2xl border ${s.active ? 'bg-emerald-50/50 border-emerald-200' : 'bg-white border-slate-100'} flex items-center justify-between gap-2">
+                <label class="flex items-start gap-2.5 cursor-pointer flex-1">
+                  <input type="checkbox" ${s.active ? 'checked' : ''} onchange="state.supplements[${idx}].active=!state.supplements[${idx}].active; saveState(); renderApp();" class="mt-0.5 w-4 h-4 accent-emerald-600 rounded" />
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">${s.name}</p>
+                    <p class="text-[11px] text-slate-500">${s.dose} • ₹${s.cost}/mo</p>
+                  </div>
+                </label>
+                <div class="flex items-center gap-1">
+                  <input type="number" value="${s.daysLeft}" onchange="state.supplements[${idx}].daysLeft=Number(this.value); saveState(); renderApp();" class="w-12 px-1.5 py-1 text-xs rounded-lg border border-slate-200 text-center font-bold ${s.active && s.daysLeft <= 5 ? 'text-rose-600 border-rose-300' : 'text-slate-700'}" />
+                  <span class="text-[10px] text-slate-400">d left</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 11. INITIALIZATION & LIVE ALARM CHECKER
+     *************************************************************************/
+    window.onload = function () {
+      renderApp();
+      // Check workout alarm every 60 seconds
+      setInterval(() => {
+        if (!state.workoutAlarm.enabled) return;
+        const now = new Date();
+        const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        if (hhmm === state.workoutAlarm.start) {
+          showToast('⏰ Workout Start Time! Let’s get moving!', 'emerald');
+          if ('Notification' in window && Notification.permission === 'granted') {
+            new Notification('Veg Health OS PRO', { body: 'Time to start your daily workout!' });
+          }
+        }
+      }, 60000);
+    };
+  </script>
+<script>
+// Script for the starter page. It does nothing if the button isn't there.
+const button = document.getElementById('greet');
+const message = document.getElementById('message');
+let clicks = 0;
+
+if (button && message) {
+  button.addEventListener('click', () => {
+    clicks += 1;
+    message.textContent = `Hello! You clicked ${clicks} time${clicks === 1 ? '' : 's'}.`;
+    console.log('Button clicked', clicks);
+  });
+}
+
+</script>
+</body>
+</html>
+```
